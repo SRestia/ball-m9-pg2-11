@@ -1,0 +1,1458 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The largest 9-arc in the projective plane of order eleven},pdfauthor={Shuo Zhang}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title{The largest 9-arc in the projective plane of order eleven}
+\author{Shuo Zhang\\{\small Independent researcher}\quad{\small\href{https://orcid.org/0009-0001-3612-7703}{ORCID 0009-0001-3612-7703}}}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every triple blocking set in $\mathrm{PG}(2,11)$ has at least 44 points. Equivalently, the largest point set with at most nine points on each line has size 89. A local polynomial attached to a pencil of lines has three vanishing coefficients. These identities, combined with counts of affine point pairs in each direction, rule out a 43-point triple blocking set. An explicit 44-point example attains the bound. It follows that there is no linear $[90,3,81]_{11}$ code.
+\end{abstract}
+\setcounter{section}{-1}
+\section{Introduction and main result}
+
+\subsection{Definitions}
+
+The projective plane $\mathrm{PG}(2,11)$ has $133$ points and $133$ lines. Each line contains $12$ points, and each point lies on $12$ lines. Two distinct points lie on exactly one common line, and two distinct lines meet in exactly one point. Write $\mathbb{F}=\mathbb{F}_{11}$.
+
+\begin{itemize}
+\item An \textbf{$(n,r)$-arc} is a set $\mathcal K$ of $n$ points such that each line contains at most $r$ points of $\mathcal K$ and some line contains exactly $r$. We denote by $m_r(2,q)$ the largest size $n$ of an $(n,r)$-arc in $\mathrm{PG}(2,q)$.
+\item A \textbf{triple blocking set} is a point set $B$ such that every line contains at least three points of $B$.
+\item An \textbf{$i$-line}, or \textbf{$i$-secant}, is a line containing exactly $i$ points of $B$.
+\item An $[n,k,d]_q$ code is a linear code over $\mathbb{F}_q$ of length $n$, dimension $k$, and minimum distance $d$. It is \textbf{projective} if the columns of a generator matrix are nonzero and pairwise nonproportional.
+\end{itemize}
+
+\subsection{Main result}
+
+\noindent\textbf{Main Theorem.} There is no triple blocking set of $43$ points in $\mathrm{PG}(2,11)$.
+
+\medskip
+\noindent\textbf{Corollary.}
+\begin{enumerate}
+\item[(i)] There is no $(90,9)$-arc in $\mathrm{PG}(2,11)$. More generally, there is no set of $90$ points meeting every line in at most $9$ points.
+\item[(ii)] $m_9(2,11)=89$.
+\item[(iii)] There is no $[90,3,81]_{11}$ linear code, whether projective or not.
+\item[(iv)] The minimum size of a triple blocking set in $\mathrm{PG}(2,11)$ is exactly $44$.
+\end{enumerate}
+
+The main theorem is proved in Sections~1--6, and the argument is assembled in Section~7. The corollary follows from the three propositions in Section~0.4.
+
+\subsection{Background and known results}
+
+Ball's 1996 table of arc bounds lists the range $89$--$90$ for $q=11$ and $r=9$ \cite{balltable}; see also
+\href{https://web.mat.upc.edu/simeon.michael.ball/codebounds.html}{Ball's online table of bounds}. The lower bound of $89$ was previously known from Hill and Mason \cite{hill}, as recorded in Ball's table. Proposition~0.2 verifies a construction attaining this bound. Table~1 of Braun's 2025 paper \cite{braun} still lists both possibilities. Braun proves that any hypothetical $(90,9)$-arc must have trivial automorphism group. We use instead the independent conclusion in Section~6.7.
+
+The external bound used in the proof is the following result of Ball \cite{ball}: every triple blocking set in $\mathrm{PG}(2,11)$ has at least $43$ points. The locator Theorem~4.1(2) refers to Ball's manuscript. We use the bound only in Lemma~2.2, to exclude a set of $42$ points meeting every line in at least three points. Ball's convention also requires a line meeting the set in exactly three points. This is automatic for the candidate in question: the average line intersection is $42\cdot12/133<4$.
+
+\subsection{Equivalent formulations}
+
+\noindent\textbf{Proposition 0.1.} Let $\mathcal K$ be a point set in $\mathrm{PG}(2,11)$, and let $B$ be its complement.
+\begin{enumerate}
+\item[(a)] Every line contains at most $9$ points of $\mathcal K$ if and only if $B$ is a triple blocking set.
+\item[(b)] If $|\mathcal K|\ge 86$ and every line contains at most $9$ points of $\mathcal K$, then some line contains exactly $9$. Thus $\mathcal K$ is a $(|\mathcal K|,9)$-arc.
+\item[(c)] An $(n,9)$-arc exists for some $n\ge 90$ if and only if a triple blocking set of $43$ points exists.
+\end{enumerate}
+
+\noindent\emph{Proof.}
+(a) Each line $\ell$ has $12$ points, so $|\ell\cap\mathcal K|\le 9$ if and only if $|\ell\cap B|\ge 3$.
+
+(b) Fix $P\in\mathcal K$. The $12$ lines through $P$ partition the remaining points of $\mathcal K$ among them. If each line contained at most $8$ points of $\mathcal K$, then $|\mathcal K|\le 1+12\cdot 7=85$.
+
+(c) Suppose $\mathcal K$ is an $(n,9)$-arc with $n\ge 90$. Take any $90$-point subset $\mathcal K'$ of $\mathcal K$. Every line contains at most $9$ points of $\mathcal K'$, so by (a) its $43$-point complement is a triple blocking set. Conversely, the complement of a $43$-point triple blocking set has $90$ points and is a $(90,9)$-arc by (a) and (b). \hfill$\blacksquare$
+
+\medskip
+\noindent\textbf{Proposition 0.2 (A $44$-point construction).} Take the four lines
+\begin{align*}
+\ell_1 &: X=0, & \ell_2 &: Y=0, &
+\ell_3 &: Z=0, & \ell_4 &: X+Y+Z=0
+\end{align*}
+and the two points $E=(1:-1:-1)$ and $E'=(1:-1:1)$. Then
+\begin{align*}
+B_{44}=\ell_1\cup\ell_2\cup\ell_3\cup\ell_4\cup\{E,E'\}
+\end{align*}
+is a triple blocking set of $44$ points. Its complement is an $(89,9)$-arc, so $m_9(2,11)\ge 89$.
+
+\medskip
+\noindent\emph{Proof.}
+No three of the four lines are concurrent. Their six pairwise intersections $V_{ij}=\ell_i\cap\ell_j$ are distinct:
+\begin{align*}
+V_{12}&=(0:0:1), & V_{13}&=(0:1:0), & V_{23}&=(1:0:0),\\
+V_{14}&=(0:1:-1), & V_{24}&=(1:0:-1), & V_{34}&=(1:-1:0).
+\end{align*}
+The union of the four lines therefore has $4\cdot 12-6=42$ points. The three diagonals are
+\begin{align*}
+D_1&=V_{12}V_{34}: X+Y=0,\\
+D_2&=V_{13}V_{24}: X+Z=0,\\
+D_3&=V_{14}V_{23}: Y+Z=0.
+\end{align*}
+We have $E=D_1\cap D_2$ and $E'=D_1\cap D_3$. Neither point has a zero coordinate, and their coordinate sums are $-1$ and $1$, respectively. Thus neither belongs to any of the four lines, and $|B_{44}|=44$.
+
+Let $m$ be any line. If $m=\ell_i$, then all $12$ points of $m$ belong to $B_{44}$. Otherwise, write $m_i=m\cap\ell_i$ for $1\le i\le 4$. For $i\ne j$, we have $m_i=m_j$ if and only if $m$ passes through $V_{ij}$. The line $m$ cannot contain two vertices on the same line $\ell_i$, since then $m=\ell_i$. There are consequently just three cases.
+\begin{itemize}
+\item If $m$ contains no vertex, the four intersections are distinct, so $|m\cap B_{44}|\ge 4$.
+\item If $m$ contains exactly one vertex $V_{ij}$, its intersections with the other two lines are distinct from each other and from $V_{ij}$. Hence $|m\cap B_{44}|\ge 3$.
+\item If $m$ contains two vertices, they must be opposite vertices $V_{ij},V_{kl}$, where $\{i,j,k,l\}=\{1,2,3,4\}$. Thus $m$ is a diagonal. Now $D_1$ contains $E$ and $E'$, $D_2$ contains $E$, and $D_3$ contains $E'$. Hence $|m\cap B_{44}|\ge 2+1=3$.
+\end{itemize}
+It follows that $B_{44}$ is a triple blocking set. Its complement has $89$ points and meets each line in at most $9$ points. By Proposition~0.1(b), it is an $(89,9)$-arc. \hfill$\blacksquare$
+
+\medskip
+\noindent\textbf{Proposition 0.3 (Coding formulation).} A $[90,3,81]_{11}$ linear code exists if and only if a $(90,9)$-arc exists. In particular, every $[90,3,81]_{11}$ code is projective.
+
+\medskip
+\noindent\emph{Proof.}
+Let $C$ be a $[90,3,81]_{11}$ code with $3\times 90$ generator matrix $G$. For nonzero $x\in\mathbb{F}^3$, the weight of $xG$ is the number of columns $g$ of $G$ for which $x\cdot g\ne 0$.
+
+First, $G$ has no zero column. Suppose it has $z\ge 1$ zero columns, and regard the remaining $90-z$ columns as a multiset $M$ of points of $\mathrm{PG}(2,11)$. The number of these columns on a line $x^\perp$ is $(90-z)-\mathrm{wt}(xG)\le 9-z$. Take a point $Q$ of multiplicity $\mu\ge 1$. Counting on the $12$ lines through $Q$ gives
+\begin{align*}
+90-z\le \mu+12(9-z-\mu),
+\qquad\text{so}\qquad
+11\mu\le 18-11z<11,
+\end{align*}
+a contradiction.
+
+Thus all $90$ columns give points of $M$, and each line contains at most $9$ of them, counted with multiplicity. If $Q$ has multiplicity $\mu\ge 1$, the same count gives $90\le \mu+12(9-\mu)$, so $11\mu\le 18$ and $\mu=1$. Hence $C$ is projective, and $M$ is a set of $90$ distinct points meeting each line in at most $9$ points. It is a $(90,9)$-arc by Proposition~0.1(b).
+
+Conversely, given a $(90,9)$-arc $\mathcal K$, form $G$ by taking a coordinate vector for each point as a column. Since $90>12$, the set $\mathcal K$ is not contained in a line, so $G$ has rank $3$. The weight of a nonzero codeword is $90-|x^\perp\cap\mathcal K|\ge 81$, with equality for a line containing $9$ points of $\mathcal K$. \hfill$\blacksquare$
+
+\medskip
+\noindent\textbf{Deduction of the corollary from the main theorem.}
+Part (i) follows from Proposition~0.1(a),(b). For (ii), Proposition~0.1(c) excludes every $(n,9)$-arc with $n\ge 90$, whereas Proposition~0.2 gives an $(89,9)$-arc. Part (iii) follows from Proposition~0.3. For (iv), if a triple blocking set had fewer than $43$ points, adding arbitrary points until it had $43$ would preserve the triple blocking property, contrary to the main theorem. Proposition~0.2 supplies a set of size $44$.
+
+\subsection{Outline of the proof}
+
+Let $B$ be a hypothetical triple blocking set of $43$ points, and let $t$ be the number of points of $B$ on a longest secant.
+
+\begin{center}
+\begin{tabular}{@{}l p{0.53\linewidth} l@{}}
+\toprule
+Case & Method of exclusion & Reference\\
+\midrule
+$t\le 6$ & Second-moment count & Lemma~1.3\\
+$t=7$ & Counts of $7$-lines and of pairs of $7$-lines & Proposition~1.4\\
+$t=11$ & Excess identity at an external point & Corollary~1.2\\
+$t=12$ & The local lacunarity lemma gives $e\le 7$ & Corollary~2.4\\
+$t=10$ & Lacunarity, energy, $C_4\equiv 0$, and the values of $C_5$ & Section~4\\
+$t=9$ & Lacunarity and energy put the centroid on too few $3$-lines & Section~5\\
+$t=8$ & Lacunarity, energy, and $C_7\equiv 0$ force central symmetry; the quadratic form $M_2$ gives the final contradiction & Section~6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Notation}
+
+\begin{itemize}
+\item Throughout the proof, $B$ denotes a hypothetical $43$-point triple blocking set. The \textbf{excess} of a line $M$ is $e(M)=|M\cap B|-3\ge 0$. We write $x_i$ for the number of $i$-lines and $t=\max_M|M\cap B|$.
+\item An \textbf{internal point} belongs to $B$; an \textbf{external point} does not.
+\item For $P\in B$, let $v(P)$ be the number of lines through $P$ with positive excess.
+\item The ideals $I=(X^{11},Y^{11})$ and $J=(X^{11}-X,Y^{11}-Y)$ are taken in $\mathbb{F}[X,Y]$.
+\item From Section~3 onward, $L$ is a longest secant, taken as the line at infinity. We set $A=B\setminus L$, $n=|A|=43-t$, and $r=10-t$. Directions $d$ and the quantities $N_s$, $u_s$, $E_d$, $C_j$, and $K_d$ are defined in Section~3.
+\item The \textbf{type} of an internal direction is the multiset of its positive $u_s$, written in decreasing order, for example $(6,1^5)$. A \textbf{part} is an entry of the type.
+\end{itemize}
+
+\section{Basic counts and the exclusion of \(t\le 7\) and \(t=11\)}
+
+\subsection{Three moments}
+
+Counting lines, point-line incidences with the point in $B$, and ordered pairs of distinct points of $B$ on their common line gives
+\begin{align}
+\sum_i x_i=133,\qquad
+\sum_i i x_i=43\cdot 12=516,\qquad
+\sum_i i(i-1)x_i=43\cdot 42=1806. \tag{1.1}
+\end{align}
+Using $e=i-3$ and $(i-3)(i-4)=i(i-1)-6i+12$, we obtain
+\begin{align}
+\begin{split}
+\sum_M e(M)&=516-3\cdot 133=117,\\
+\sum_M e(M)\bigl(e(M)-1\bigr)&=1806-6\cdot 516+12\cdot 133=306,\\
+\sum_M e(M)^2&=306+117=423.
+\end{split}\tag{1.2}
+\end{align}
+
+\subsection{An identity at a point}
+
+\noindent\textbf{Lemma 1.1.} For every point $P$,
+\begin{align}
+\sum_{M\ni P}e(M)=7+11\cdot 1_B(P). \tag{1.3}
+\end{align}
+
+\noindent\emph{Proof.}
+The $12$ lines through $P$ cover each other point exactly once and $P$ twelve times. Thus $\sum_{M\ni P}|M\cap B|=43+11\cdot 1_B(P)$. Subtracting $12\cdot 3=36$ gives (1.3). \hfill$\blacksquare$
+
+\medskip
+\noindent\textbf{Corollary 1.2.}
+\begin{enumerate}
+\item[(a)] If distinct lines $M,N$ satisfy $e(M)+e(N)>7$, their intersection belongs to $B$.
+\item[(b)] A line containing an external point has $e\le 7$ and hence contains at most $10$ points of $B$. In particular, $t\ne 11$: an $11$-line would contain exactly one external point but would have $e=8>7$.
+\item[(c)] $t\in\{3,\ldots,10\}\cup\{12\}$.
+\end{enumerate}
+
+\noindent\emph{Proof.}
+At an external point $P$, the right-hand side of (1.3) is $7$, and every summand on the left is nonnegative. This gives (a) and (b). Since every line contains between $3$ and $12$ points of $B$, (c) follows. \hfill$\blacksquare$
+
+\medskip
+\noindent\textbf{Lemma 1.3.} We have $t\ge 7$.
+
+\medskip
+\noindent\emph{Proof.}
+If every line had $e\le 3$, then $\sum_M e(M)^2\le 3\sum_M e(M)=351<423$, contrary to (1.2). Some line therefore has $e\ge 4$. \hfill$\blacksquare$
+
+\subsection{Excluding \(t=7\)}
+
+\noindent\textbf{Proposition 1.4.} We have $t\ne 7$.
+
+\medskip
+\noindent\emph{Proof.}
+Suppose $t=7$. Every line has excess $e\in\{0,1,2,3,4\}$, and (1.2) gives
+\begin{align*}
+\sum_M e(M)\bigl(e(M)-3\bigr)=423-3\cdot 117=72.
+\end{align*}
+At $e=0,1,2,3,4$, the respective values of $e(e-3)$ are $0,-2,-2,0,4$. Hence
+\begin{align*}
+72=4x_7-2x_4-2x_5,\qquad\text{so}\qquad x_7\ge 18.
+\end{align*}
+On the other hand, each $7$-line contains $12-7=5$ external points. Two distinct $7$-lines have excess sum $4+4>7$ and therefore meet in $B$ by Corollary~1.2(a). Their sets of external points are disjoint. There are $133-43=90$ external points in all, so $5x_7\le 90$ and $x_7\le 18$. Consequently
+\begin{align*}
+x_7=18,\qquad x_4=x_5=0.
+\end{align*}
+Thus every line is a $3$-line, a $6$-line, or a $7$-line.
+
+For $P\in B$, let $a=a(P)$ and $b=b(P)$ be the numbers of $7$-lines and $6$-lines through $P$, respectively. By (1.3), $4a+3b=18$. Thus $3\mid a$ and $4a\le 18$, giving $a\in\{0,3\}$, with corresponding values $b=6,2$. Counting incidences with $7$-lines gives $\sum_{P\in B}a(P)=7\cdot 18=126$, so exactly $42$ points have $a=3$.
+
+Each pair of distinct $7$-lines intersects at a unique point of $B$. Counting unordered pairs by their intersection gives
+\begin{align*}
+\binom{18}{2}=\sum_{P\in B}\binom{a(P)}{2}=42\binom{3}{2}.
+\end{align*}
+The left-hand side is $153$, whereas the right-hand side is $126$, a contradiction. \hfill$\blacksquare$
+
+\section{A local lacunary polynomial lemma}
+
+Fix a point $P\in B$ throughout this section.
+
+\subsection{Coordinates on the pencil and the polynomial \(G_P\)}
+
+The $12$ lines through $P$ form a pencil, which is a projective line. By a \textbf{projective coordinate} on the pencil we mean the following: choose two distinct members $M_0,M_\infty$, represented by line-coordinate vectors, and assign to the line $\mu M_0+\nu M_\infty$ the image $(X:Y)\in\mathrm{PG}(1,11)$ of $(\mu:\nu)$ under an invertible linear transformation. Any two such coordinates differ by a linear substitution from $\mathrm{GL}(2,11)$.
+
+Fix a projective coordinate. For a member $M$ with coordinate $(\alpha:\beta)$, put $\ell_M(X,Y)=\beta X-\alpha Y$. This is the linear form vanishing at the coordinate of $M$, unique up to a nonzero scalar. Define
+\begin{align*}
+G_P(X,Y)=\prod_{M\ni P}\ell_M(X,Y)^{e(M)}.
+\end{align*}
+By (1.3), $G_P$ is homogeneous of degree $18$. It depends on the coordinate, but changing the scalar representatives of the $\ell_M$ changes $G_P$ only by a nonzero scalar.
+
+\subsection{The lacunarity lemma}
+
+\noindent\textbf{Lemma 2.1 (Lacunarity).} Let $B$ be a $43$-point triple blocking set and $P\in B$. In every projective coordinate on the pencil through $P$,
+\begin{align}
+G_P\in I=(X^{11},Y^{11}),\qquad\text{that is,}\qquad
+G_P=X^{11}g(X,Y)+Y^{11}h(X,Y), \tag{2.1}
+\end{align}
+where each of $g,h$ is zero or homogeneous of degree $7$. Equivalently, the coefficients of $X^8Y^{10}$, $X^9Y^9$, and $X^{10}Y^8$ in $G_P$ vanish.
+
+This lemma does not use Ball's lower bound. It uses only that $B$ has $43$ points and every line contains at least three of them.
+
+\medskip
+\noindent\emph{Proof.} The proof has six steps.
+
+\medskip
+\noindent\textbf{(a) Dualization.}
+Choose homogeneous coordinates such that $P=(0:0:1)$. A line with coordinates $[a:b:c]$ has equation $aX_0+bX_1+cX_2=0$. The lines through $P$ are exactly those of the form $[a:b:0]$. Every line not through $P$ has a unique representation $[x:y:1]$ with $(x,y)\in\mathbb{F}^2$, giving $121$ such lines. Regard these as the points of the affine plane $\mathbb{F}^2$ obtained by removing the line $P^*$ from the dual plane.
+
+For $Q=(q_0:q_1:q_2)\in B\setminus\{P\}$, the point $Q$ lies on $[x:y:1]$ if and only if $q_0x+q_1y+q_2=0$. Since $Q\ne P$, we have $(q_0,q_1)\ne(0,0)$, so this equation defines an affine line $Q^*$ in $\mathbb{F}^2$. Put
+\begin{align*}
+F(X,Y)=\prod_{Q\in B\setminus\{P\}}(q_0X+q_1Y+q_2),
+\qquad \deg F=42.
+\end{align*}
+We need two facts.
+
+\emph{Triple covering.} For each $p=(x,y)\in\mathbb{F}^2$, the line $[x:y:1]$ does not pass through $P$ and contains at least three points of $B$, all distinct from $P$. Thus at least three of the $42$ linear factors of $F$ vanish at $p$.
+
+\emph{Top homogeneous part.} The homogeneous part of $F$ of degree $42$ is $F^{\mathrm{top}}=\prod_Q(q_0X+q_1Y)$. The line through $P$ and $Q$ is $[q_1:-q_0:0]$. Use the pencil coordinate $[a:b:0]\mapsto(a:b)$, obtained by taking $M_0=[1:0:0]$ and $M_\infty=[0:1:0]$. Then $M=[a:b:0]$ has $\ell_M=bX-aY$. Every point $Q$ on $M$ other than $P$ satisfies $(q_0:q_1)=(b:-a)$, so $q_0X+q_1Y$ is a nonzero scalar multiple of $\ell_M$. The number of points of $B\setminus\{P\}$ on $M$ is $|M\cap B|-1=2+e(M)$. Hence
+\begin{align}
+F^{\mathrm{top}}
+=c_0\prod_{M\ni P}\ell_M^{\,2+e(M)}
+=c_1 S^2G_P,\qquad
+S=X^{11}Y-XY^{11},\quad c_0,c_1\in\mathbb{F}^*. \tag{2.2}
+\end{align}
+Indeed, $\prod_{M\ni P}\ell_M$ consists of one linear factor for each of the $12$ projective points, so it is a nonzero scalar multiple of $S=Y\prod_{\lambda\in\mathbb{F}}(X-\lambda Y)$.
+
+In the dual plane, the $42$ points of $B\setminus\{P\}$ correspond to $42$ affine lines covering each affine point at least three times. Two distinct lines $Q^*,Q'^*$ are parallel if and only if $Q,Q',P$ are collinear. Thus the parallel classes correspond to the lines through $P$, with exactly $2+e(M)$ lines in the class corresponding to $M$. The linear form for the direction is the linear form on the pencil.
+
+\medskip
+\noindent\textbf{(b) Membership of \(F\) in \(J^3\).}
+For $p=(x_0,y_0)\in\mathbb{F}^2$, write $\mathfrak m_p=(X-x_0,Y-y_0)$. A linear factor vanishing at $p$ belongs to $\mathfrak m_p$, so the triple covering gives $F\in\mathfrak m_p^3$ at all $121$ points $p$.
+
+For $p\ne p'$, the distinct maximal ideals satisfy $\mathfrak m_p+\mathfrak m_{p'}=(1)$. Their cubes are also comaximal: if $a+b=1$ with $a\in\mathfrak m_p$ and $b\in\mathfrak m_{p'}$, then every term of $1=(a+b)^5$ contains $a^3$ or $b^3$. The intersection of pairwise comaximal ideals equals their product, by the Chinese remainder theorem. Therefore
+\begin{align*}
+\bigcap_p\mathfrak m_p^3
+=\prod_p\mathfrak m_p^3
+=\left(\prod_p\mathfrak m_p\right)^3
+=\left(\bigcap_p\mathfrak m_p\right)^3.
+\end{align*}
+The ideal $\bigcap_p\mathfrak m_p$ of polynomials vanishing on $\mathbb{F}^2$ equals $J=(X^{11}-X,Y^{11}-Y)$. Indeed, each element of $J$ vanishes everywhere on $\mathbb{F}^2$. Conversely, reduction modulo $J$ gives a polynomial of degree at most $10$ in each variable. If such a polynomial vanishes on $\mathbb{F}^2$, fix $y\in\mathbb{F}$: as a polynomial in $X$ of degree at most $10$ with $11$ roots, it is zero. Each coefficient, regarded as a polynomial in $y$ of degree at most $10$, therefore also has $11$ roots and is zero. This proves $F\in J^3$.
+
+\medskip
+\noindent\textbf{(c) Membership of \(F^{\mathrm{top}}\) in \(I^3\).}
+Write $f=X^{11}-X$ and $\tilde g=Y^{11}-Y$. Consider the family
+\begin{align*}
+\mathcal B
+=\{b_{a,b,i,j}=X^aY^b f^i\tilde g^{\,j}:0\le a,b\le 10,\ i,j\ge 0\}.
+\end{align*}
+The total degree of $b_{a,b,i,j}$ is $a+b+11(i+j)$, and its top homogeneous part is the single monomial $X^{a+11i}Y^{b+11j}$. Each replacement of $X^{11}$ by $X$ or of $Y^{11}$ by $Y$ in the expansion lowers the degree by $10$. By division with remainder, $(a,b,i,j)\mapsto(a+11i,b+11j)$ is a bijection onto the pairs of nonnegative integers. It follows that:
+\begin{itemize}
+\item $\mathcal B$ is linearly independent. In a nontrivial linear relation, let $D_0$ be the largest total degree occurring. The homogeneous part of degree $D_0$ is a linear combination of distinct monomials with nonzero coefficients, so it cannot vanish.
+\item $\mathcal B$ spans $\mathbb{F}[X,Y]$. For each $D$, the number of members of degree at most $D$ equals the number of monomials of degree at most $D$, the dimension of the corresponding polynomial space.
+\item $J^3$ is spanned by exactly the basis elements with $i+j\ge 3$. Indeed, $J^3$ is generated by the $f^i\tilde g^{\,j}$ with $i+j=3$. Expand each multiplier in $\mathcal B$ and use
+\begin{align*}
+f^i\tilde g^{\,j}b_{a,b,i',j'}=b_{a,b,i+i',j+j'},
+\end{align*}
+whose last two indices sum to at least $3$. Conversely, each basis element with index sum at least $3$ belongs to $J^3$.
+\end{itemize}
+
+Write $F=\sum_{i+j\ge 3}c_{a,b,i,j}b_{a,b,i,j}$, and let $D_0$ be the maximum degree of a basis element with nonzero coefficient. The homogeneous part of degree $D_0$ is $\sum_{\deg b_{a,b,i,j}=D_0}c_{a,b,i,j}X^{a+11i}Y^{b+11j}$, a nonzero combination of distinct monomials. Thus $D_0=42$, and
+\begin{align*}
+F^{\mathrm{top}}
+=\sum_{\substack{\deg b_{a,b,i,j}=42\\ i+j\ge 3}}
+c_{a,b,i,j}X^{a+11i}Y^{b+11j}.
+\end{align*}
+Each term belongs to $I^3$, since $X^{11i}Y^{11j}\in I^{i+j}$ and $i+j\ge 3$. Hence $F^{\mathrm{top}}\in I^3$, and (2.2) gives $S^2G_P\in I^3$.
+
+\medskip
+\noindent\textbf{(d) Monomial criterion for \(I^3\).}
+The ideal $I^k$ is generated by the monomials $X^{11i}Y^{11j}$ with $i+j=k$. Thus a polynomial belongs to $I^k$ if and only if each of its monomials $X^AY^B$ satisfies
+\begin{align*}
+\left\lfloor A/11\right\rfloor+\left\lfloor B/11\right\rfloor\ge k.
+\end{align*}
+For a monomial of degree $42$, write $A=11a'+\rho$ and $B=11b'+\sigma$, with $0\le\rho,\sigma\le 10$. Then $11(a'+b')=42-(\rho+\sigma)\ge 22$, and $a'+b'=2$ if and only if $\rho=\sigma=10$. Hence the only monomials of degree $42$ not in $I^3$ are
+\begin{align}
+X^{32}Y^{10},\qquad X^{21}Y^{21},\qquad X^{10}Y^{32}. \tag{2.3}
+\end{align}
+
+\medskip
+\noindent\textbf{(e) The three vanishing coefficients.}
+Write $G_P=\sum_{\alpha=0}^{18}c_\alpha X^\alpha Y^{18-\alpha}$ and expand
+\begin{align*}
+S^2=X^{22}Y^2-2X^{12}Y^{12}+X^2Y^{22}.
+\end{align*}
+The coefficients of the three monomials in (2.3) in the product $S^2G_P$ are as follows.
+\begin{itemize}
+\item $X^{32}Y^{10}$ can arise only from $X^{22}Y^2\cdot X^{10}Y^8$, since either other term of $S^2$ would require a negative exponent of $Y$ in $G_P$. Its coefficient is $c_{10}$.
+\item $X^{21}Y^{21}$ can arise only from $-2X^{12}Y^{12}\cdot X^9Y^9$. Its coefficient is $-2c_9$.
+\item $X^{10}Y^{32}$ can arise only from $X^2Y^{22}\cdot X^8Y^{10}$. Its coefficient is $c_8$.
+\end{itemize}
+By (c) and (d), all three coefficients vanish. Since $-2\ne 0$ in $\mathbb{F}$, we obtain $c_8=c_9=c_{10}=0$. Each remaining monomial $X^\alpha Y^{18-\alpha}$ has either $\alpha\ge 11$, in which case $18-\alpha\le 7$, or $\alpha\le 7$, in which case $18-\alpha\ge 11$. In the first case it is divisible by $X^{11}$, and in the second by $Y^{11}$. This gives (2.1) in the coordinate chosen in (a).
+
+\medskip
+\noindent\textbf{(f) Coordinate independence.}
+For $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\mathrm{GL}(2,11)$, the substitution $X\mapsto aX+bY$, $Y\mapsto cX+dY$ sends $X^{11}$ to $(aX+bY)^{11}=aX^{11}+bY^{11}$, since the characteristic is $11$ and $a^{11}=a$, $b^{11}=b$. The same holds for $Y^{11}$, and the substitution is invertible, so it maps $I$ onto itself. A change of projective coordinate applies such a substitution to $G_P$ and multiplies it by a nonzero scalar. Thus (2.1) holds in every projective coordinate. \hfill$\blacksquare$
+
+\subsection{The sole use of Ball's lower bound}
+
+\noindent\textbf{Lemma 2.2.} Every point of $B$ lies on a $3$-line.
+
+\medskip
+\noindent\emph{Proof.}
+If $P\in B$ lay on no $3$-line, every line through $P$ would contain at least four points of $B$. Deleting $P$ would leave at least three points on every such line and would not affect any line not through $P$. Thus $B\setminus\{P\}$ would be a triple blocking set of $42$ points, contrary to Ball's lower bound \cite{ball}. \hfill$\blacksquare$
+
+\subsection{Constraints on the pencil}
+
+\noindent\textbf{Lemma 2.3.} For every $P\in B$:
+\begin{enumerate}
+\item[(a)] $v(P)\le 8$;
+\item[(b)] every line $M$ through $P$ satisfies $e(M)\le 7$;
+\item[(c)] $v(P)\ge 6$.
+\end{enumerate}
+
+\noindent\emph{Proof.}
+By Lemma~2.2, choose a $3$-line $M_0$ through $P$, so $e(M_0)=0$.
+
+\medskip
+\noindent\textbf{(a)} In any projective coordinate write $G_P=X^{11}g+Y^{11}h$. For $(x,y)\in\mathbb{F}^2$, we have $x^{11}=x$ and $y^{11}=y$, so
+\begin{align*}
+G_P(x,y)=R(x,y),\qquad R=Xg+Yh.
+\end{align*}
+The form $R$ is zero or homogeneous of degree $8$. At the coordinate $(x_0:y_0)$ of $M_0$ we have $G_P(x_0,y_0)=\prod_M\ell_M(x_0,y_0)^{e(M)}\ne 0$: each $\ell_M$ vanishes only at the coordinate of $M$, and the exponent of $\ell_{M_0}$ is zero. Hence $R\ne 0$. A nonzero binary form of degree $8$ has at most eight zeros in $\mathrm{PG}(1,11)$, since each zero gives a linear factor and the factors from distinct zeros are coprime. The coordinate of every line with $e(M)>0$ is a zero of $G_P$ and hence of $R$. Thus $v(P)\le 8$.
+
+\medskip
+\noindent\textbf{(b)} Choose a projective coordinate in which $M_0$ has coordinate $(1:0)$, and take $\ell_{M_0}=Y$. The remaining $11$ lines have coordinates $(\lambda:1)$ for $\lambda\in\mathbb{F}$, with linear forms $X-\lambda Y$. Denote their excesses by $e_\lambda$. Setting $Y=1$ gives
+\begin{align}
+G(x):=G_P(x,1)=\prod_{\lambda\in\mathbb{F}}(x-\lambda)^{e_\lambda}
+=x^{11}g(x)+h(x), \tag{2.4}
+\end{align}
+where $g(x)=g(x,1)$ and $h(x)=h(x,1)$. Since $e(M_0)=0$, we have $\sum_\lambda e_\lambda=18$ and $\deg G=18$. Hence $g(x)$ is monic of degree exactly $7$, and $\deg h\le 7$.
+
+We need the geometric upper bound $e_\lambda\le 9<11$, which follows because a line has only $12$ points. This bound cannot be omitted: purely algebraically, a polynomial such as $x^{18}$ satisfies (2.4) but has a root of multiplicity at least $11$.
+
+Fix $\lambda\in\mathbb{F}$. In characteristic $11$, $x^{11}=(x-\lambda)^{11}+\lambda$, so
+\begin{align*}
+G(x)=(x-\lambda)^{11}g(x)+\bigl(\lambda g(x)+h(x)\bigr).
+\end{align*}
+If $\lambda g+h$ were the zero polynomial, then $(x-\lambda)^{11}\mid G$, giving $e_\lambda\ge 11$ in contradiction to the geometric upper bound. Thus $\lambda g+h$ is nonzero of degree at most $7$. Since $(x-\lambda)^{e_\lambda}$ divides $G$ and $e_\lambda<11$, it also divides $\lambda g+h$. Therefore $e_\lambda\le 7$. Together with $e(M_0)=0$, this proves (b).
+
+\medskip
+\noindent\textbf{(c)} Retain the coordinate of (b). Let $c(x)=\gcd(g,h)$ be monic, and write $g=cg_1$ and $h=ch_1$, where $\gcd(g_1,h_1)=1$. Put $k=\deg g_1\le 7$. Then $g_1$ is monic and $\deg h_1\le 7-\deg c=k$. If $h=0$, then $c=g$, $g_1=1$, $h_1=0$, and $k=0$. Set
+\begin{align*}
+G_1=x^{11}g_1+h_1,\qquad G=cG_1,\qquad \deg G_1=11+k.
+\end{align*}
+Since $G_1\mid G$, the polynomial $G_1$ splits completely over $\mathbb{F}$ and every root has multiplicity at most $9$. Let $w$ be its number of distinct roots. Then $w\le v(P)$, since $G$ has exactly $v(P)$ distinct roots: the line $M_0$ at infinity in this pencil coordinate has zero excess.
+
+In characteristic $11$, $(x^{11})'=0$, so $G_1'=x^{11}g_1'+h_1'$ and
+\begin{align*}
+W:=g_1G_1'-g_1'G_1=g_1h_1'-g_1'h_1.
+\end{align*}
+We record three properties of $W$.
+\begin{itemize}
+\item \emph{$W\ne 0$.} Suppose $g_1h_1'=g_1'h_1$. Since $\gcd(g_1,h_1)=1$, we have $g_1\mid g_1'$. A nonzero derivative of $g_1$ would have degree less than $\deg g_1$, so $g_1'=0$. Then $g_1h_1'=0$, giving $h_1'=0$. A polynomial with zero derivative is a polynomial in $x^{11}$. As $g_1,h_1$ have degrees at most $7<11$, both are constant: $g_1=1$ and $h_1=\beta\in\mathbb{F}$, including the possibility $h_1=0$. But then $G_1=x^{11}+\beta=(x+\beta)^{11}$ has a root of multiplicity $11$, contrary to the bound of $9$. In particular, $k\ge 1$.
+\item \emph{$\deg W\le 2k-2$.} Write $h_1=\beta x^k+\cdots$, allowing $\beta=0$. The coefficient of $x^{2k-1}$ in both $g_1h_1'$ and $g_1'h_1$ is $k\beta$, so these terms cancel.
+\item \emph{Contribution of a repeated root.} If $\lambda$ is a root of $G_1$ of multiplicity $m$, then $(x-\lambda)^{m-1}$ divides both $G_1$ and $G_1'$ and hence divides $W$.
+\end{itemize}
+Taking the product of these factors over the distinct roots yields
+\begin{align*}
+(11+k)-w=\sum_{\text{distinct roots}}(m-1)\le \deg W\le 2k-2.
+\end{align*}
+Therefore $v(P)\ge w\ge 13-k\ge 6$. \hfill$\blacksquare$
+
+\medskip
+\noindent\textbf{Corollary 2.4.}
+\begin{enumerate}
+\item[(a)] The number of $3$-lines through each point $P\in B$ is $12-v(P)\in\{4,5,6\}$.
+\item[(b)] Every line has excess $e\le 7$. Thus $t\le 10$ and, by Lemma~1.3 and Proposition~1.4, $t\in\{8,9,10\}$.
+\end{enumerate}
+
+\noindent\emph{Proof.}
+(a) The lines through $P$ with zero excess are exactly the $3$-lines, and Lemma~2.3 gives $6\le v(P)\le 8$.
+(b) Every line contains a point of $B$, so Lemma~2.3(b) applies at such a point. \hfill$\blacksquare$
+
+\medskip
+\noindent\textbf{Remark 2.5 (Why \(43\)).}
+Of the two sizes $43$ and $44$ under comparison, steps (d) and (e) of the proof of Lemma~2.1 give three missing terms for the former and none for the latter. Smaller sizes can still give constraints: for example, when $|B|=42$, the top degree is $41$ and $X^{31}Y^{10}\notin I^3$. When $|B|=44$, the degree of $F$ is $43$ and the degree of $G_P$ is $19$. Every monomial $X^AY^B$ of degree $43$ lies in $I^3$: the two remainders modulo $11$ sum to at most $20$, so $11(\lfloor A/11\rfloor+\lfloor B/11\rfloor)\ge 43-20=23$. Thus $S^2G_P\in I^3$ imposes no condition in degree $43$, consistent with the $44$-point example of Proposition~0.2. Ball's argument for $|B|=42$ uses the stronger structure that each point of the set lies on exactly five $3$-lines. For $43$ points we obtain only the range $6\le v(P)\le 8$.
+
+\section{Tools after fixing a longest secant}
+
+By Corollary~2.4, $t\in\{8,9,10\}$. The statements in this section apply to all three cases.
+
+\subsection{Setup}
+
+Fix a $t$-line $L$, and choose homogeneous coordinates so that $L$ is the line at infinity $X_2=0$. Identify the affine point $(a_1,a_2)$ with $(a_1:a_2:1)$. Put
+\begin{align*}
+A=B\setminus L,\qquad n=|A|=43-t,\qquad r=10-t\in\{0,1,2\},\qquad n=33+r.
+\end{align*}
+
+\noindent\textbf{Directions.}
+Let $d=(d_1,d_2)$ be a nonzero linear functional, with $d(a)=d_1a_1+d_2a_2$. The affine lines $\{d(a)=s\}$ for $s\in\mathbb{F}$ form a parallel class with common point at infinity $D_d=(d_2:-d_1:0)$. The functionals $d$ and $\lambda d$ for $\lambda\ne 0$ give the same parallel class, with the parameter $s$ replaced by $\lambda s$. The $12$ projective directions correspond bijectively to the $12$ points of $L$. A direction $d$ is \textbf{internal} if $D_d\in B$ and \textbf{external} otherwise. There are $t$ internal directions and $12-t=r+2$ external directions. Unless stated otherwise, fix one representative $d$ of each projective direction; the assertions below hold for every choice of representative.
+
+For a direction $d$ and $s\in\mathbb{F}$, write
+\begin{align*}
+N_s=N_s(d)=\#\{a\in A:d(a)=s\},\qquad u_s=N_s-2.
+\end{align*}
+
+\noindent\textbf{Lemma 3.1.}
+\begin{enumerate}
+\item[(a)] If $d$ is internal, then $u_s$ is the excess of the line $\{d(a)=s\}\cup\{D_d\}$. We have $0\le u_s\le t-3=7-r$, $\sum_su_s=11+r$, and the number of positive $u_s$ is between $5$ and $7$, inclusive.
+\item[(b)] If $d$ is external, then $N_s\ge 3$, and the additional counts $N_s-3$ sum to $r$.
+\end{enumerate}
+
+\noindent\emph{Proof.}
+(a) The line contains $N_s+1$ points of $B$, so its excess is $N_s+1-3=u_s$. Since $t$ is the maximum number of points of $B$ on a line, $u_s\le t-3$. Summation gives $\sum_su_s=n-22=11+r$. The $12$ lines through $D_d$ are $L$ and the projective completions of these $11$ affine lines. Since $e(L)=t-3>0$, the number of positive $u_s$ is $v(D_d)-1$, which is between $5$ and $7$ by Lemma~2.3.
+
+(b) All points of $B$ on the line are affine, so $N_s\ge 3$, and $\sum_s(N_s-3)=n-33=r$. \hfill$\blacksquare$
+
+\subsection{Directional polynomials and lacunarity}
+
+For each direction $d$, let
+\begin{align*}
+H_d(Z)
+&=\prod_{a\in A}\bigl(Z-d(a)\bigr)
+=\prod_{s\in\mathbb{F}}(Z-s)^{N_s}\\
+&=Z^n+C_1(d)Z^{n-1}+C_2(d)Z^{n-2}+\cdots.
+\end{align*}
+By Lemma~3.1, all $N_s\ge 2$. Thus
+\begin{align}
+E_d(Z)=\frac{H_d(Z)}{(Z^{11}-Z)^2}
+=\prod_{s\in\mathbb{F}}(Z-s)^{u_s} \tag{3.1}
+\end{align}
+is a monic polynomial of degree $n-22=11+r$. It splits completely over $\mathbb{F}$, with multiplicity exactly $u_s$ at $s$.
+
+\medskip
+\noindent\textbf{Lemma 3.2 (Lacunarity in an internal direction).} If $d$ is internal, then
+\begin{align}
+E_d(Z)=Z^{11}\gamma(Z)+\eta(Z),\qquad
+\gamma\text{ monic},\quad \deg\gamma=r,\quad \deg\eta\le 7. \tag{3.2}
+\end{align}
+Equivalently, since $\deg E_d=11+r\le 13$, the coefficients of $Z^{10}$, $Z^9$, and $Z^8$ in $E_d$ vanish. We call this the \textbf{lacunarity condition}.
+
+The condition is invariant under affine changes of parameter. If $E=\prod_s(Z-s)^{u_s}$ is monic and satisfies (3.2), $\lambda\in\mathbb{F}^*$, and $c\in\mathbb{F}$, then
+\begin{align*}
+\tilde E(Z)=\prod_s\left(Z-\frac{s-c}{\lambda}\right)^{u_s}
+\end{align*}
+also satisfies (3.2). Thus, in studying an internal direction, we may move any two specified distinct positions to $0$ and $1$, respectively, or one specified position to $0$.
+
+\medskip
+\noindent\emph{Proof.}
+Let $P=D_d\in B$. The lines through $P$ are
+\begin{align*}
+M_s:\ d_1X_0+d_2X_1-sX_2=0\quad(s\in\mathbb{F}),
+\qquad L:\ X_2=0,
+\end{align*}
+where the affine part of $M_s$ is $\{d(a)=s\}$. In line coordinates, $M_s=M_0-sM_\infty$, where $M_0=[d_1:d_2:0]$ and $M_\infty=[0:0:1]=L$. Thus the assignment $M_s\mapsto(s:1)$, $L\mapsto(1:0)$ is a projective coordinate on the pencil in the sense of Section~2.1: it is given by $\mu M_0+\nu M_\infty\mapsto(-\nu:\mu)$. In this coordinate, take $\ell_{M_s}=X-sY$ and $\ell_L=Y$. By Lemma~3.1(a),
+\begin{align*}
+G_P(X,Y)=Y^{7-r}\prod_{s\in\mathbb{F}}(X-sY)^{u_s},
+\qquad G_P(Z,1)=E_d(Z).
+\end{align*}
+By Lemma~2.1, $G_P=X^{11}g+Y^{11}h$, where each of $g,h$ is zero or homogeneous of degree $7$. Now $Y^{7-r}$ divides $G_P$, and since $7-r\le 7<11$, it also divides $Y^{11}h$. It therefore divides $X^{11}g$ and hence $g$. Write $g=Y^{7-r}\tilde g$, where $\tilde g$ is zero or homogeneous of degree $r$. Setting $(X,Y)=(Z,1)$ yields
+\begin{align*}
+E_d(Z)=Z^{11}\tilde g(Z,1)+h(Z,1),\qquad
+\deg\tilde g(Z,1)\le r,\quad \deg h(Z,1)\le 7.
+\end{align*}
+Since $E_d$ is monic of degree $11+r$, comparison of leading terms shows that $\gamma:=\tilde g(Z,1)$ is monic of degree $r$.
+
+For the affine change of parameter, $\tilde E(Z)=\lambda^{-(11+r)}E(\lambda Z+c)$. Since $(\lambda Z+c)^{11}=\lambda Z^{11}+c$, we have
+\begin{align*}
+E(\lambda Z+c)
+=Z^{11}\lambda\gamma(\lambda Z+c)
++\bigl[c\gamma(\lambda Z+c)+\eta(\lambda Z+c)\bigr].
+\end{align*}
+The bracketed term has degree at most $\max(r,7)=7$. Multiplication by $\lambda^{-(11+r)}$ restores monicity, proving the assertion. \hfill$\blacksquare$
+
+\medskip
+\noindent\textbf{Lemma 3.3 (The coefficients \(C_j\)).}
+\begin{enumerate}
+\item[(a)] $C_j(d)$ is a homogeneous polynomial of degree $j$ in $(d_1,d_2)$, with $C_j(\lambda d)=\lambda^jC_j(d)$.
+\item[(b)] For every direction $d$, internal or external, and every $0\le j\le 9$, the coefficient of $Z^{11+r-j}$ in $E_d$ is $C_j(d)$, with $C_0(d)=1$.
+\item[(c)] Let $1\le j\le 9$. If $C_j$ vanishes at more than $j$ projective directions, it is identically zero and hence vanishes in every direction.
+\end{enumerate}
+
+\noindent\emph{Proof.}
+(a) We have $C_j(d)=(-1)^j\sigma_j(d(a):a\in A)$, where $\sigma_j$ is the $j$th elementary symmetric polynomial. Each $d(a)$ is linear in $d$, giving the asserted homogeneity.
+
+(b) By (3.1), $H_d=E_d(Z^{22}-2Z^{12}+Z^2)$. Write $E_d=\sum_{j=0}^{11+r}\varepsilon_j Z^{11+r-j}$ with $\varepsilon_0=1$, taking $\varepsilon_j=0$ outside this range. The coefficient of $Z^{n-j}$ in $H_d$ is $\varepsilon_j-2\varepsilon_{j-10}+\varepsilon_{j-20}$. For $0\le j\le 9$, only $\varepsilon_j$ contributes.
+
+(c) If a nonzero binary form of degree $j$ vanishes at $(\alpha:\beta)$, then $\beta d_1-\alpha d_2$ divides it. Indeed, after a linear substitution moving the point to $(1:0)$, the coefficient of $d_1^j$ is zero, so the transformed form is divisible by $d_2$. The linear factors from distinct projective points are coprime, so the form has at most $j$ projective zeros. By (a), vanishing in a direction is independent of the choice of representative. \hfill$\blacksquare$
+
+\medskip
+Under the change of representative $d\mapsto\lambda d$, the roots of $E_d$ scale by $\lambda$. Thus $E_{\lambda d}(Z)=\lambda^{11+r}E_d(Z/\lambda)$, and each coefficient $\varepsilon_j$ is multiplied by $\lambda^j$, in agreement with Lemma~3.3(a),(b) for $0\le j\le 9$.
+
+\subsection{The energy identity and the reconstruction formula}
+
+Define the \textbf{energy} of a direction $d$ by
+\begin{align*}
+K_d=\sum_{s\in\mathbb{F}}(N_s-3)^2.
+\end{align*}
+It is independent of the choice of representative. For an internal direction,
+$K_d=\sum_s(u_s-1)^2=\sum_su_s^2-2\sum_su_s+11$, so
+\begin{align}
+K_d=\sum_su_s^2-(11+2r)\qquad(d\text{ internal}). \tag{3.3}
+\end{align}
+For an external direction, $K_d$ is the sum of the squares of the additional counts.
+
+\medskip
+\noindent\textbf{Lemma 3.4 (Energy identity).} Summing over the $12$ projective directions gives
+\begin{align}
+\sum_d K_d=n^2-61n+1188=
+\begin{cases}
+264,&t=10\ (n=33),\\
+270,&t=9\ (n=34),\\
+278,&t=8\ (n=35).
+\end{cases} \tag{3.4}
+\end{align}
+
+\noindent\emph{Proof.}
+Each ordered pair of distinct points of $A$ lies on exactly one line and hence contributes to exactly one direction and one parameter $s$. Thus $\sum_d\sum_sN_s(N_s-1)=n(n-1)$. Also $\sum_sN_s=n$ for each $d$. Consequently,
+\begin{align*}
+\sum_d K_d
+&=\sum_d\sum_s\bigl(N_s(N_s-1)-5N_s+9\bigr)\\
+&=n(n-1)-5\cdot 12n+9\cdot 132
+=n^2-61n+1188.
+\end{align*}
+The three substitutions give $1089-2013+1188=264$, $1156-2074+1188=270$, and $1225-2135+1188=278$, respectively. \hfill$\blacksquare$
+
+\medskip
+\noindent\textbf{Lemma 3.5 (Reconstruction formula).} For every affine point $X$,
+\begin{align}
+\sum_d N_{d(X)}(d)=n+11\cdot 1_A(X), \tag{3.5}
+\end{align}
+where the sum ranges over the $12$ projective directions.
+
+\medskip
+\noindent\emph{Proof.}
+The quantity $N_{d(X)}(d)$ counts the points of $A$ on the line of direction $d$ through $X$. The $12$ lines through $X$ cover every point of $A$ distinct from $X$ exactly once, and they cover $X$ twelve times. \hfill$\blacksquare$
+
+\subsection{Three elementary facts}
+
+\noindent\textbf{Lemma 3.6.}
+\begin{enumerate}
+\item[(a)] Let $u_i$ be integers with $1\le u_i\le c$ for $i=1,\ldots,k$ and $\sum_i u_i=N$. Then $\sum_i u_i^2\le (c+1)N-ck$.
+\item[(b)] For $z\in\mathbb{F}^*$, we have $z^5\in\{1,-1\}$. Given $q(Z)=\sum_k c_kZ^k\in\mathbb{F}[Z]$, define, for $\epsilon=\pm 1$,
+\begin{align*}
+q_\epsilon(Z)=\sum_k c_k\,\epsilon^{\lfloor k/5\rfloor} Z^{k\bmod 5},
+\qquad \deg q_\epsilon\le 4.
+\end{align*}
+For $z^5=\epsilon$, we have $q(z)=q_\epsilon(z)$. Thus, if neither $q_1$ nor $q_{-1}$ is the zero polynomial, the number of distinct roots of $q$ in $\mathbb{F}^*$ is at most $\deg q_1+\deg q_{-1}$.
+\item[(c)] \emph{Newton's identities.} Let $\sigma_k$ and $p_k$ denote the elementary symmetric polynomials and power sums of a collection of elements, counted with multiplicity. For $k\ge 1$,
+\begin{align*}
+p_k=\sigma_1p_{k-1}-\sigma_2p_{k-2}+\cdots
++(-1)^k\sigma_{k-1}p_1+(-1)^{k-1}k\sigma_k,
+\end{align*}
+where the sum of terms involving earlier power sums is empty for $k=1$. This is an identity with integer coefficients, valid in every commutative ring.
+\end{enumerate}
+
+\noindent\emph{Proof.}
+(a) The inequality $(u_i-1)(u_i-c)\le 0$ gives $u_i^2\le(c+1)u_i-c$. Sum over $i$.
+
+(b) Since $z^{10}=1$, we have $z^5=\pm 1$. The identity $z^k=(z^5)^{\lfloor k/5\rfloor}z^{k\bmod 5}$ gives $q(z)=q_\epsilon(z)$ when $z^5=\epsilon$. Counting the roots of each nonzero $q_\epsilon$ in its corresponding class gives the stated bound.
+
+(c) For the elements $a_i$, set $D(T)=\prod_i(1-a_iT)=\sum_{j\ge 0}(-1)^j\sigma_jT^j$, with $\sigma_0=1$. In formal power series,
+\begin{align*}
+-TD'(T)
+=D(T)\sum_i\frac{a_iT}{1-a_iT}
+=D(T)\sum_{j\ge 1}p_jT^j.
+\end{align*}
+Comparing the coefficients of $T^k$ gives $(-1)^{k-1}k\sigma_k=\sum_{j=0}^{k-1}(-1)^j\sigma_jp_{k-j}$. Solving for $p_k$ gives the identity without division by any integer. \hfill$\blacksquare$
+
+
+\setcounter{section}{3}
+\section{Exclusion of \(t=10\)}
+
+Suppose that \(t=10\). Then \(r=0\) and \(n=33\), and there are two external directions and ten internal directions.
+
+\medskip
+\noindent\textbf{Step 1 (Setup).}
+In an external direction, the sum of the extras \(N_s-3\) is \(r=0\). Since each extra is nonnegative, \(N_s=3\) and \(u_s=1\) for every \(s\). Thus
+\begin{align*}
+E_d(Z)=Z^{11}-Z,\qquad K_d=0
+\qquad\text{(external directions).}
+\end{align*}
+In an internal direction, \(\sum_s u_s=11\), each \(u_s\le 7\), and there are between five and seven positive parts. Since \(\gamma=1\) in (3.2), we have
+\begin{align*}
+E_d(Z)=Z^{11}+\eta(Z),\qquad \deg\eta\le 7,
+\qquad K_d=\sum_s u_s^2-11.
+\end{align*}
+By (3.4), the energies of the ten internal directions sum to \(264\).
+
+\medskip
+\noindent\textbf{Step 2 (No part of size \(7\)).}
+Suppose that \(u_{s_0}=7\) in some internal direction. Translate \(s_0\) to \(0\), as permitted by Lemma 3.2. Then \(Z^7\mid E_d\), and \(E_d=Z^{11}+\eta\) with \(\deg\eta\le 7\). Hence \(\eta=cZ^7\) and \(E_d=Z^7(Z^4+c)\), where \(c\ne 0\), since otherwise \(u_0=11\). The remaining positive parts occur at distinct roots of \(Z^4=-c\) in \(\mathbb{F}^*\). The group \(\mathbb{F}^*\) is cyclic of order \(10\). If \(z^4=(z')^4\), then \((z/z')^4=(z/z')^{10}=1\), so \((z/z')^2=1\). Thus there are at most two such roots. There would be at most three positive parts in all, whereas at least five are required. Consequently, every part in an internal direction is at most \(6\).
+
+\medskip
+\noindent\textbf{Step 3 (Directions with a part of size \(6\)).}
+Suppose that \(u_c=6\) in some internal direction. Translate \(c\) to \(0\) and write the resulting polynomial as \(E=Z^6q(Z)\), where \(q\) is monic of degree \(5\) and \(q(0)\ne 0\). Since \(Z^6\mid\eta\) and \(\deg\eta\le 7\), we have
+\begin{align*}
+E=Z^6(Z^5+aZ+b),\qquad b\ne 0.
+\end{align*}
+The remaining positive parts require at least four distinct nonzero roots of \(q=Z^5+aZ+b\). In the notation of Lemma 3.6(b), \(q_\epsilon=aZ+(b+\epsilon)\) for \(\epsilon=\pm1\). If \(a\ne 0\), both \(q_1\) and \(q_{-1}\) are linear, so \(q\) has at most two nonzero roots. Hence \(a=0\) and \(q=Z^5+b\). For any nonzero root \(z\), we have \(b=-z^5=-\epsilon\) for some \(\epsilon\in\{1,-1\}\). Thus \(q=Z^5-\epsilon\), whose roots are the five elements satisfying \(z^5=\epsilon\), all simple. Returning to the original parameter gives
+\begin{align*}
+E_d(Z)=(Z-c)^{11}-\epsilon(Z-c)^6,\qquad \epsilon=\pm1.
+\tag{4.1}
+\end{align*}
+The type of this direction is \((6,1^5)\), and its energy is \(K_d=36+5-11=30\). Expanding (4.1) and using \((Z-c)^{11}=Z^{11}-c\), we obtain
+\begin{align*}
+E_d(Z)=Z^{11}-\epsilon Z^6+6\epsilon cZ^5+\cdots.
+\end{align*}
+Writing \([Z^k]\) for the coefficient of \(Z^k\), Lemma 3.3(b) therefore gives
+\begin{align*}
+C_4(d)=[Z^7]E_d=0,\qquad C_5(d)=[Z^6]E_d=-\epsilon=\pm1.
+\tag{4.2}
+\end{align*}
+The form (4.1) holds for every representative of the direction. Indeed, replacing \(d\) by \(\lambda d\), with \(\lambda\in\mathbb{F}^*\), gives
+\begin{align*}
+E_{\lambda d}(Z)
+=\lambda^{11}E_d(Z/\lambda)
+=(Z-\lambda c)^{11}-\epsilon\lambda^5(Z-\lambda c)^6,
+\end{align*}
+where \(\lambda^{11}=\lambda\) and \(\lambda^5=\pm1\).
+
+Call an internal direction with a part of size \(6\) a \emph{heavy direction}, and let \(h\) be the number of heavy directions.
+
+\medskip
+\noindent\textbf{Step 4 (Energy of a nonheavy direction; \(h\ge 4\)).}
+Let \(d\) be a nonheavy internal direction. Its parts are at most \(5\), their sum is \(11\), and between five and seven of them are positive.
+
+We claim that \(K_d\le 24\), or equivalently, that \(\sum_s u_s^2\le 35\). Let \(m\) be the largest part.
+\begin{itemize}
+\item If \(m\le 3\), then \(\sum_s u_s^2\le 3\sum_s u_s=33\).
+\item If \(m=4\), Lemma 3.6(a), with \(c=4\), \(N=11\), and \(k\ge 5\), gives \(\sum_s u_s^2\le 55-20=35\).
+\item If \(m=5\), removing one part of size \(5\) leaves a partition of \(6\) into four to six positive parts. There are exactly four possibilities for the full type:
+\end{itemize}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Type & \(\sum_s u_s^2\) & \(K_d\) \\
+\midrule
+\((5,3,1,1,1)\)   & 37 & 26 \\
+\((5,2,2,1,1)\)   & 35 & 24 \\
+\((5,2,1,1,1,1)\) & 33 & 22 \\
+\((5,1^6)\)       & 31 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It remains to exclude \((5,3,1,1,1)\). Suppose that a direction has this type. Send the position of the part of size \(5\) to \(0\) and that of the part of size \(3\) to \(1\). Then
+\begin{align*}
+E=Z^5(Z-1)^3(Z^3+aZ^2+bZ+c),
+\end{align*}
+where the roots of the cubic factor are the positions of the three simple roots. The coefficients of \(Z^5,Z^4,Z^3\) in \((Z-1)^3(Z^3+aZ^2+bZ+c)\) are, respectively,
+\begin{align*}
+a-3,\qquad b-3a+3,\qquad c-3b+3a-1.
+\end{align*}
+These are the coefficients of \(Z^{10},Z^9,Z^8\) in \(E\), so all three vanish. Solving gives \(a=3\), \(b=6\), and \(c=10=-1\). The cubic is therefore
+\begin{align*}
+Z^3+3Z^2+6Z-1.
+\end{align*}
+Newton's identities give the same cubic: the first three power sums of all the roots of \(E\), counted with multiplicity, vanish by the three missing coefficients. The triple root at \(1\) contributes \(3\) to each sum, so the power sums of the three simple roots satisfy \(p_1=p_2=p_3=-3\). Their elementary symmetric functions are
+\begin{align*}
+\sigma_1&=-3,\\
+\sigma_2&=(\sigma_1p_1-p_2)/2=6,\\
+\sigma_3&=(p_3-\sigma_1p_2+\sigma_2p_1)/3=-30/3=1
+\qquad\text{in }\mathbb{F}.
+\end{align*}
+The values of the cubic at \(s=0,1,\ldots,10\) are as follows:
+\begin{center}
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+\(s\) & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+Value modulo \(11\) & 10 & 9 & 9 & 5 & 3 & 9 & 7 & 3 & 3 & 2 & 6 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+The cubic has no root in \(\mathbb{F}\), a contradiction. This proves the claim. The total energy now gives
+\begin{align*}
+264\le 30h+24(10-h)=240+6h,
+\end{align*}
+so \(h\ge 4\).
+
+\medskip
+\noindent\textbf{Step 5 (\(C_4\equiv 0\); exactly six positive parts in every internal direction).}
+The coefficient \(C_4\) vanishes in both external directions, since \(Z^{11}-Z\) has no \(Z^7\) term. It also vanishes in all \(h\ge 4\) heavy directions by (4.2). Hence \(C_4\) vanishes in at least \(6>4\) projective directions, so \(C_4\equiv 0\) by Lemma 3.3(c). It follows that in every internal direction,
+\begin{align*}
+E_d=Z^{11}+\eta_0(Z),\qquad \deg\eta_0\le 6.
+\end{align*}
+Let \(w\) denote the number of distinct roots of \(E_d\), that is, the number of positive parts.
+
+For the upper bound, \(E_d(s)=s+\eta_0(s)\) for \(s\in\mathbb{F}\). Thus every root of \(E_d\) is a root of \(R(Z)=Z+\eta_0(Z)\), where \(\deg R\le 6\). The polynomial \(R\) is not identically zero: otherwise \(E_d=Z^{11}-Z\), so all eleven parts would be positive, contrary to the upper bound of seven in Lemma 3.1(a). This is where the bound derived using Ball's lower bound enters. Hence \(w\le 6\).
+
+For the lower bound, \(E_d'=\eta_0'\) has degree at most \(5\). Moreover, \(\eta_0'\ne 0\), since otherwise \(\eta_0\), of degree at most \(6<11\), would be constant, and \(E_d=(Z+\eta_0)^{11}\) would have a part of size \(11\). A root of \(E_d\) of multiplicity \(m\) is a root of \(E_d'\) of multiplicity at least \(m-1\) when \(m\ge 2\). Summing these contributions gives \(11-w\le 5\), so \(w\ge 6\). Therefore \(w=6\).
+
+\medskip
+\noindent\textbf{Step 6 (No part of size \(5\) or \(4\) in a nonheavy direction; \(h=8\)).}
+Let \(d\) be a nonheavy internal direction. It has six positive parts. Translating a position to \(0\) preserves the form \(Z^{11}+\eta_0(Z)\) with \(\deg\eta_0\le 6\), since \((Z+c)^{11}=Z^{11}+c\).
+
+\begin{itemize}
+\item If there is a part of size \(5\), translate its position to \(0\). Then \(Z^5\mid\eta_0\), and \(E=Z^5(Z^6+aZ+b)\) with \(b\ne 0\). For \(q=Z^6+aZ+b\), we have \(q_\epsilon=(\epsilon+a)Z+b\). Since \(b\ne 0\), both reduced polynomials are nonzero and each has at most one root. Thus \(q\) has at most two nonzero roots, whereas five are required.
+\item If there is a part of size \(4\), translate its position to \(0\). Then \(E=Z^4(Z^7+aZ^2+bZ+c)\) with \(c\ne 0\). For \(q=Z^7+aZ^2+bZ+c\), we have \(q_\epsilon=(\epsilon+a)Z^2+bZ+c\). Both reduced polynomials are nonzero and each has at most two roots. Thus \(q\) has at most four nonzero roots, whereas five are required.
+\end{itemize}
+
+Consequently, the type of a nonheavy direction is a partition of \(11\) into six positive parts of size at most \(3\). There are exactly three possibilities:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Type & \(\sum_s u_s^2\) & \(K_d\) \\
+\midrule
+\((3,3,2,1,1,1)\) & 25 & 14 \\
+\((3,2,2,2,1,1)\) & 23 & 12 \\
+\((2,2,2,2,2,1)\) & 21 & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, subtracting \(1\) from each part and discarding zeros gives a partition of \(5\) into at most six parts from \(\{1,2\}\): these are \(2+2+1\), \(2+1+1+1\), and \(1+1+1+1+1\). Thus \(K_d\le 14\) for a nonheavy direction, and
+\begin{align*}
+264\le 30h+14(10-h)=140+16h
+\qquad\Longrightarrow\qquad h\ge 8.
+\end{align*}
+On the other hand, the nonheavy directions have nonnegative energy, so \(30h\le 264\) and \(h\le 8\). Hence \(h=8\): of the ten internal directions, exactly eight are heavy and two are nonheavy.
+
+\medskip
+\noindent\textbf{Step 7 (Conclusion using \(C_5\)).}
+Make a linear change of affine coordinates so that the two external directions are represented by \(d=(1,0)\) and \(d=(0,1)\). Such a change preserves \(L\) as a line, and the preceding arguments do not depend on the choice of affine coordinates. Represent the other ten directions by \(d_T=(T,1)\), \(T\in\mathbb{F}^*\); all are internal.
+
+By Lemma 3.3(a), \(C_5(d_1,d_2)=\sum_{i=0}^5 c_i d_1^i d_2^{5-i}\). Set
+\begin{align*}
+f(T)=C_5(T,1)=\sum_{i=0}^5 c_iT^i.
+\end{align*}
+We have \(c_5=C_5(1,0)=0\), since \((1,0)\) is an external direction and \(Z^{11}-Z\) has no \(Z^6\) term. Thus \(\deg f\le 4\). Likewise, \(f(0)=C_5(0,1)=0\) at the other external direction. For the eight heavy directions \(d_T\), equation (4.2) gives \(f(T)=\pm1\), so \(f(T)^2=1\).
+
+Let \(T=\alpha,\beta\in\mathbb{F}^*\), with \(\alpha\ne\beta\), correspond to the two nonheavy directions. The polynomial \(f^2-1\) has degree at most \(8\), is nonzero because its value at \(0\) is \(-1\), and has eight distinct roots, one for each heavy direction. Hence it has degree exactly \(8\), and \(\deg f=4\). Its leading coefficient \(c=(\operatorname{lc} f)^2\) is a nonzero square in \(\mathbb{F}\). Writing \(T_i\) for the parameters of the heavy directions, we obtain \(f^2-1=c\prod_{i=1}^8(T-T_i)\). Multiplying by \((T-\alpha)(T-\beta)\) and using \(\prod_{T_0\in\mathbb{F}^*}(T-T_0)=T^{10}-1\), we get
+\begin{align*}
+\bigl(f(T)^2-1\bigr)(T-\alpha)(T-\beta)=c(T^{10}-1).
+\tag{4.3}
+\end{align*}
+At \(T=0\), this gives \((-1)\alpha\beta=-c\), so \(c=\alpha\beta\). Differentiating (4.3) and then setting \(T=0\), we find that the left-hand side is
+\begin{align*}
+2f(0)f'(0)\alpha\beta+\bigl(f(0)^2-1\bigr)(-\alpha-\beta)
+=\alpha+\beta,
+\end{align*}
+whereas the right-hand side is \(10cT^9\big|_{T=0}=0\). Thus \(\beta=-\alpha\), and \(c=-\alpha^2\). But \(-1\) is not a square in \(\mathbb{F}_{11}\): the nonzero squares are \(1,4,9,5,3\), or equivalently one may use \(11\equiv 3\pmod 4\). Therefore \(c\) is not a square, contradicting \(c=(\operatorname{lc} f)^2\). This excludes \(t=10\). \(\qquad\blacksquare\)
+
+\section{Exclusion of \(t=9\)}
+
+Suppose that \(t=9\). Then \(r=1\) and \(n=34\), and there are three external directions and nine internal directions.
+
+\medskip
+\noindent\textbf{Step 1 (The centroid).}
+Since \(34\equiv 1\pmod{11}\) is invertible in \(\mathbb{F}\), we may translate the affine coordinates so that \(\sum_{a\in A}a=0\). Explicitly, set \(b=\frac{1}{34}\sum_{a\in A}a\) and take \(a'=a-b\) as the new coordinates. The translation fixes each point of \(L\), and
+\begin{align*}
+N'_s(d)=N_{s+d(b)}(d),\qquad E'_d(Z)=E_d(Z+d(b)).
+\end{align*}
+Thus the directions, their internal or external status, their types and energies, and the missing-coefficient condition are all preserved. The indexed counts \(N_s\) and the coefficients \(C_j\), however, generally change; here we use precisely this change to obtain \(C'_1=0\). We work in the translated coordinates from now on, dropping the primes. For every direction \(d\),
+\begin{align*}
+\sum_{a\in A}d(a)=0,\qquad\text{that is,}\qquad
+C_1(d)=0
+\quad\text{and}\quad
+\sum_{s\in\mathbb{F}}sN_s(d)=0
+\quad\text{in }\mathbb{F}.
+\tag{5.0}
+\end{align*}
+Let \(O\) denote the affine origin.
+
+\medskip
+\noindent\textbf{Step 2 (External directions).}
+The sum of the extras is \(r=1\), so there is exactly one \(s_0\) with \(N_{s_0}=4\), while \(N_s=3\) for every other \(s\). By (5.0) and \(\sum_{s\in\mathbb{F}}s=0\), we have \(0=3\sum_s s+s_0=s_0\). Hence
+\begin{align*}
+N_0=4,\qquad K_d=1
+\qquad\text{(external directions).}
+\end{align*}
+By (3.4), the energies of the nine internal directions sum to \(270-3=267\).
+
+\medskip
+\noindent\textbf{Step 3 (Internal directions).}
+In an internal direction, \(\sum_s u_s=12\), each \(u_s\le 6\), there are between five and seven positive parts, and \(K_d=\sum_s u_s^2-13\). By (3.2),
+\begin{align*}
+E_d=Z^{12}+\gamma_0 Z^{11}+\eta(Z),\qquad \deg\eta\le 7.
+\end{align*}
+Lemma 3.3(b) and (5.0) give \(\gamma_0=C_1(d)=0\). After translating a chosen position to \(0\), the coefficient of \(Z^{11}\) need no longer vanish, but the missing-coefficient condition is preserved: the coefficients of \(Z^{10},Z^9,Z^8\) are still zero.
+
+\medskip
+\noindent\textbf{Step 4 (Directions with a part of size \(6\)).}
+Call an internal direction with a part of size \(6\) a \emph{heavy direction}, and denote the number of such directions by \(h\). Suppose that \(u_{c_0}=6\). Translate \(c_0\) to \(0\), obtaining \(\widetilde E(Z)=E_d(Z+c_0)=Z^6q(Z)\), where \(q\) is monic of degree \(6\) and \(q(0)\ne 0\), since no part exceeds \(6\). The missing-coefficient condition forces the coefficients of \(Z^4,Z^3,Z^2\) in \(q\) to vanish, so
+\begin{align*}
+q=Z^6+aZ^5+bZ+c,\qquad c\ne 0.
+\end{align*}
+Since there are at least five positive parts, \(q\) must have at least four distinct nonzero roots. By Lemma 3.6(b),
+\begin{align*}
+q_\epsilon(Z)=(\epsilon+b)Z+(a\epsilon+c),\qquad \epsilon=\pm1.
+\end{align*}
+If \(q_1\) and \(q_{-1}\) were both nonzero, \(q\) would have at most two nonzero roots. Thus \(q_\epsilon=0\) for some \(\epsilon\in\{1,-1\}\), which gives \(b=-\epsilon\) and \(c=-a\epsilon\). Consequently,
+\begin{align*}
+q&=Z^6+aZ^5-\epsilon Z-a\epsilon=(Z+a)(Z^5-\epsilon),\\
+\widetilde E&=(Z+a)(Z^{11}-\epsilon Z^6).
+\end{align*}
+Returning to the original parameter and setting \(d_0=c_0-a\), we obtain
+\begin{align*}
+E_d(Z)
+&=(Z-d_0)\bigl((Z-c_0)^{11}-\epsilon(Z-c_0)^6\bigr)\\
+&=(Z-d_0)\bigl(Z^{11}-c_0-\epsilon(Z-c_0)^6\bigr).
+\tag{5.1}
+\end{align*}
+The right-hand side of (5.1) is \(Z^{12}-d_0Z^{11}\) plus terms of degree at most \(7\). Hence \(C_1(d)=-d_0\), so \(d_0=0\) by (5.0). In particular, \(Z\mid E_d\), that is,
+\begin{align*}
+u_0\ge 1\qquad\text{in every heavy direction.}
+\tag{5.2}
+\end{align*}
+The factors in (5.1) give \(c_0\) six times, the five roots \(z\) of \((z-c_0)^5=\epsilon\) once each, and the additional root \(d_0=0\). We have \(c_0\ne 0\), since otherwise the part at \(0\) would have size \(7\). According as \(0\) is distinct from the five roots or coincides with one of them, the type is \((6,1^6)\) or \((6,2,1^4)\). Thus
+\begin{align*}
+K_d=36+6-13=29
+\qquad\text{or}\qquad
+K_d=36+4+4-13=31.
+\end{align*}
+In particular, \(K_d\le 31\) in every heavy direction.
+
+\medskip
+\noindent\textbf{Step 5 (Energy of a nonheavy direction; \(h\ge 6\)).}
+Let \(d\) be a nonheavy internal direction. Its parts are at most \(5\), their sum is \(12\), and between five and seven of them are positive.
+
+We claim that \(K_d\le 27\), or equivalently, that \(\sum_s u_s^2\le 40\). Let \(m\) be the largest part.
+\begin{itemize}
+\item If \(m\le 4\), Lemma 3.6(a), with \(c=4\), \(N=12\), and \(k\ge 5\), gives \(\sum_s u_s^2\le 60-20=40\).
+\item If \(m=5\), removing one part of size \(5\) leaves a partition of \(7\) into four to six positive parts, each at most \(4\). There are six possibilities for the full type:
+\end{itemize}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Type & \(\sum_s u_s^2\) & \(K_d\) \\
+\midrule
+\((5,4,1,1,1)\)   & 44 & 31 \\
+\((5,3,2,1,1)\)   & 40 & 27 \\
+\((5,2,2,2,1)\)   & 38 & 25 \\
+\((5,3,1,1,1,1)\) & 38 & 25 \\
+\((5,2,2,1,1,1)\) & 36 & 23 \\
+\((5,2,1^5)\)     & 34 & 21 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It remains to exclude \((5,4,1,1,1)\). Suppose that a direction has this type. Send the position of the part of size \(5\) to \(0\) and that of the part of size \(4\) to \(1\). Then
+\begin{align*}
+E=Z^5(Z-1)^4(Z^3+aZ^2+bZ+c).
+\end{align*}
+We have \((Z-1)^4=Z^4-4Z^3+6Z^2-4Z+1\). The coefficients of \(Z^5,Z^4,Z^3\) in \((Z-1)^4(Z^3+aZ^2+bZ+c)\) are the coefficients of \(Z^{10},Z^9,Z^8\) in \(E\), respectively, so
+\begin{align*}
+b-4a+6&=0,\\
+c-4b+6a-4&=0,\\
+-4c+6b-4a+1&=0.
+\end{align*}
+The first two equations give \(b=4a-6\) and \(c=10a-20\). Substituting into the third gives \(-20a+45=0\), or \(2a=10\) modulo \(11\). Thus \(a=5\), \(b=14=3\), and \(c=30=8\) in \(\mathbb{F}\). The cubic factor is
+\begin{align*}
+U(Z)=Z^3+5Z^2+3Z+8.
+\tag{5.3}
+\end{align*}
+Its values at \(s=0,\ldots,10\) are as follows:
+\begin{center}
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+\(s\) & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+\(U(s)\) modulo \(11\) & 8 & 6 & 9 & 1 & 10 & 9 & 4 & 1 & 6 & 3 & 9 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+The cubic has no root in \(\mathbb{F}\), although it must have three distinct roots. This contradiction proves the claim. The energy sum now gives
+\begin{align*}
+267\le 31h+27(9-h)=243+4h,
+\end{align*}
+so \(h\ge 6\).
+
+\medskip
+\noindent\textbf{Step 6 (The centroid belongs to \(A\)).}
+Taking \(X=O\) in (3.5) gives
+\begin{align*}
+\sum_d N_0(d)=34+11\cdot 1_A(O).
+\end{align*}
+By Step 2, each of the three external directions has \(N_0=4\). Each of the nine internal directions has \(N_0=u_0+2\ge 2\), and in a heavy direction (5.2) strengthens this to \(N_0\ge 3\). Hence
+\begin{align*}
+\sum_d N_0(d)\ge 3\cdot 4+9\cdot 2+h\ge 36>34.
+\end{align*}
+Therefore \(O\in A\subset B\).
+
+\medskip
+\noindent\textbf{Step 7 (Contradiction).}
+The twelve lines through \(O\) comprise one line in each direction. In an external direction, the line through \(O\) contains four affine points of \(B\), and its point at infinity is not in \(B\), so it is a \(4\)-line. In a heavy direction, the line through \(O\) contains \(N_0\ge 3\) affine points of \(B\) as well as the point \(D_d\in B\) at infinity, so it too contains at least four points of \(B\).
+
+Thus a \(3\)-line through \(O\) can occur only in a nonheavy internal direction. There are at most \(9-h\le 3\) such lines. This contradicts Corollary 2.4(a), since \(O\in B\) and every point of \(B\) lies on at least four \(3\)-lines. This excludes \(t=9\). \(\qquad\blacksquare\)
+
+
+\setcounter{section}{5}
+\section{Exclusion of \(t=8\)}
+
+Suppose that \(t=8\). Then \(r=2\) and \(n=35\), and there are four external directions and eight internal directions.
+
+\subsection{Setup}
+
+\noindent\textbf{The centroid.}
+Since \(35\equiv 2\pmod{11}\) is invertible in \(\mathbb{F}\), we may translate the affine coordinates, as in Step~1 of Section~5, so that \(\sum_{a\in A}a=0\). Denote the new origin by \(O\). For every direction \(d\), we now have
+\begin{align}
+C_1(d)=0,\qquad \sum_{s\in\mathbb{F}}sN_s(d)=0. \tag{6.0}
+\end{align}
+Let \(\sigma_k(d)\) and \(p_k(d)\) denote the \(k\)-th elementary symmetric function and the \(k\)-th power sum, respectively, of the roots of \(E_d\), counted with multiplicity: the position \(s\) occurs \(u_s\) times. Thus
+\begin{align*}
+p_k(d)&=\sum_{s\in\mathbb{F}}u_s s^k\in\mathbb{F},&
+E_d(Z)&=\sum_{j=0}^{13}(-1)^j\sigma_j(d)Z^{13-j},
+\end{align*}
+where \(\sigma_0(d)=1\). By Lemma~3.3(b), \(C_j(d)=(-1)^j\sigma_j(d)\) for \(0\le j\le 9\).
+
+\medskip
+\noindent\textbf{External directions.}
+The extra counts \(N_s-3\) sum to \(r=2\). There are two possibilities.
+\begin{itemize}
+\item Two distinct positions \(s_1,s_2\) each have extra count \(1\). By (6.0),
+\(0=3\sum_s s+s_1+s_2=s_1+s_2\), so the positions are \(\pm a\) for some \(a\ne 0\). In this case \(K_d=2\) and \(E_d=(Z^{11}-Z)(Z^2-a^2)\).
+\item One position \(s_1\) has extra count \(2\). By (6.0), \(2s_1=0\), so \(s_1=0\). In this case \(K_d=4\), \(N_0=5\), and \(E_d=(Z^{11}-Z)Z^2\).
+\end{itemize}
+Let \(z\) be the number of external directions of the second kind, where \(0\le z\le 4\). The external directions have total energy \(2(4-z)+4z=8+2z\). By (3.4),
+\begin{align}
+\sum_{d\text{ internal}}K_d=278-(8+2z)=270-2z. \tag{6.1}
+\end{align}
+In both external cases \(E_d\) is an odd polynomial: only odd powers of \(Z\) occur.
+
+\medskip
+\noindent\textbf{Internal directions.}
+Here \(\sum_su_s=13\), each \(u_s\le 5\), there are between five and seven positive parts, and \(K_d=\sum_su_s^2-15\). The polynomial \(E_d\) is monic of degree \(13\). The coefficients of \(Z^{10},Z^9,Z^8\) vanish by the lacunarity condition, and the coefficient of \(Z^{12}\) vanishes by (6.0). In terms of the elementary symmetric functions,
+\begin{align}
+\sigma_1(d)=0,\qquad
+\sigma_3(d)=\sigma_4(d)=\sigma_5(d)=0
+\qquad(d\text{ internal}). \tag{6.2}
+\end{align}
+Call an internal direction \emph{heavy} if it has two parts equal to \(5\), and let \(h\) be the number of heavy directions.
+
+\subsection{The form of a heavy direction}
+
+\noindent\textbf{Lemma 6.1.}
+Suppose that an internal direction \(d\) has two parts equal to \(5\). Then there is a \(w\in\mathbb{F}^*\) such that
+\begin{align*}
+u_w=u_{-w}=5,\qquad u_0=u_{3w}=u_{-3w}=1,\qquad
+u_s=0\quad\text{at all other positions}.
+\end{align*}
+Thus \(E_d=Z(Z^2-w^2)^5(Z^2-9w^2)\). In particular, the type is \((5,5,1,1,1)\), \(K_d=38\), \(u_0=1\), \(E_d\) is odd, and \(p_2(d)=28w^2=6w^2\ne 0\).
+
+\medskip
+\noindent\emph{Proof.}
+First move the two parts equal to \(5\) to \(0\) and \(1\) by an affine change of parameter. By Lemma~3.2, the lacunarity condition is preserved. Write
+\begin{align*}
+E=Z^5(Z-1)^5(Z^3+aZ^2+bZ+c).
+\end{align*}
+Since \((Z-1)^5=Z^5-5Z^4+10Z^3-10Z^2+5Z-1\), the vanishing of the coefficients of \(Z^5,Z^4,Z^3\) in \((Z-1)^5(Z^3+aZ^2+bZ+c)\), which are the coefficients of \(Z^{10},Z^9,Z^8\) in \(E\), gives
+\begin{align*}
+c-5b+10a-10&=0,\\
+-5c+10b-10a+5&=0,\\
+10c-10b+5a-1&=0.
+\end{align*}
+Modulo \(11\), using \(10\equiv-1\), these equations become
+\begin{align*}
+\text{(i)}\quad c-5b-a+1&=0,\\
+\text{(ii)}\quad -5c-b+a+5&=0,\\
+\text{(iii)}\quad -c+b+5a-1&=0.
+\end{align*}
+Adding (i) and (iii) gives \(4a-4b=0\), so \(a=b\). Substitution into (iii) yields \(c=6a-1\), and then (ii) gives \(-30a+10=0\), or \(3a=1\). Hence \(a=4\) and \((a,b,c)=(4,4,1)\). The cubic factor is
+\begin{align*}
+Z^3+4Z^2+4Z+1=(Z+1)(Z^2+3Z+1).
+\end{align*}
+The discriminant of \(Z^2+3Z+1\) is \(9-4=5=4^2\) in \(\mathbb{F}\). Its roots are \((-3\pm4)/2\), namely \(1/2=6\) and \(-7/2=2\). Thus the three simple roots are \(-1,2,1/2\), all distinct and different from \(0,1\). The type is therefore \((5,5,1,1,1)\), with energy \(K_d=25+25+3-15=38\).
+
+In the normalized parameter, put \(m=1/2\) and \(w_0=1/2\). The roots of multiplicity five are \(m\pm w_0\), and the simple roots are \(m,m\pm3w_0\), since \(1/2-3/2=-1\) and \(1/2+3/2=2\). This description is preserved under affine changes of parameter. Hence in the original parameter the roots of multiplicity five are \(m\pm w\), and the simple roots are \(m,m\pm3w\), for some \(m\in\mathbb{F}\) and \(w\ne0\). The root multiset is symmetric about \(m\), so \(\sum_su_s(s-m)=0\), or \(\sum_s su_s=13m\). On the other hand, by (6.0),
+\begin{align*}
+\sum_s su_s=\sum_s sN_s-2\sum_s s=0.
+\end{align*}
+Thus \(13m=2m=0\) in \(\mathbb{F}\), and \(m=0\). Finally,
+\(p_2(d)=5w^2+5w^2+9w^2+9w^2=28w^2=6w^2\).
+\(\qquad\blacksquare\)
+
+\subsection{Parts equal to \(5\) and \(4\) cannot coexist}
+
+\noindent\textbf{Lemma 6.2.}
+No internal direction has both a part equal to \(5\) and a part equal to \(4\).
+
+\medskip
+\noindent\emph{Proof.}
+Suppose that \(u_{s_5}=5\) and \(u_{s_4}=4\). Move these positions to \(0\) and \(1\), respectively, and write
+\begin{align*}
+E=Z^5(Z-1)^4q(Z),\qquad q(Z)=Z^4+aZ^3+bZ^2+cZ+d_0.
+\end{align*}
+We have \(q(1)\ne0\), since the multiplicity at \(1\) is exactly \(4\). The remaining parts sum to \(13-9=4\), and there are at least five positive parts in all. Thus \(q\) has at least three distinct roots in \(\mathbb{F}\setminus\{0,1\}\).
+
+The coefficients of \(Z^5,Z^4,Z^3\) in \((Z-1)^4q\) vanish, giving
+\begin{align*}
+c-4b+6a-4&=0,\\
+d_0-4c+6b-4a+1&=0,\\
+-4d_0+6c-4b+a&=0.
+\end{align*}
+The first two equations yield \(c=4b-6a+4\) and \(d_0=10b-20a+15\). Substitution into the third gives \(-20b+45a-36=0\), or \(2b=10a+3\) modulo \(11\). Hence \(b=5a+7\), \(c=3a-1\), and \(d_0=8a+8\). We obtain
+\begin{align*}
+q&=T+aU,\\
+T(Z)&=Z^4+7Z^2-Z+8,\qquad U(Z)=Z^3+5Z^2+3Z+8,
+\end{align*}
+where \(U\) is the cubic in (5.3). Since \(U\) has no root in \(\mathbb{F}\), \(q(s)=0\) if and only if \(a=-T(s)/U(s)\). The values in \(\mathbb{F}\) are as follows.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+\(s\) & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+\(T(s)\) & 8 & 4 & 6 & 6 & 9 & 0 & 10 & 6 & 1 & 10 & 6\\
+\(U(s)\) & 8 & 6 & 9 & 1 & 10 & 9 & 4 & 1 & 6 & 3 & 9\\
+\(-T(s)/U(s)\) & 10 & 3 & 3 & 5 & 9 & 0 & 3 & 5 & 9 & 4 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Among \(s=2,\ldots,10\), the only value occurring at least three times in the last row is \(a=3\), at \(s=2,6,10\). But the value at \(s=1\) is also \(3\), so \(a=3\) would give \(q(1)=0\), a contradiction.
+\(\qquad\blacksquare\)
+
+\subsection{Energy bounds and the inequality \(h\ge 4\)}
+
+\noindent\textbf{Lemma 6.3.}
+Every nonheavy internal direction satisfies \(K_d\le 30\).
+
+\medskip
+\noindent\emph{Proof.}
+It suffices to show that \(\sum_su_s^2\le 45\). A nonheavy direction has at most one part equal to \(5\).
+\begin{itemize}
+\item If there is no part equal to \(5\), all parts are at most \(4\). Lemma~3.6(a), with \(c=4\), \(N=13\), and \(k\ge5\), gives \(\sum_su_s^2\le65-20=45\).
+\item If exactly one part equals \(5\), Lemma~6.2 rules out a part equal to \(4\). The remaining positive parts are at most \(3\), sum to \(8\), and number at least four. Lemma~3.6(a), with \(c=3\), \(N=8\), and \(k\ge4\), bounds their sum of squares by \(32-12=20\). Thus the total is at most \(25+20=45\).
+\(\qquad\blacksquare\)
+\end{itemize}
+
+By (6.1) and Lemmas~6.1 and~6.3,
+\begin{align}
+270-2z\le 38h+30(8-h)=240+8h. \tag{6.3}
+\end{align}
+
+\noindent\textbf{Lemma 6.4.}
+We have \(z\le2\) and \(h\ge4\).
+
+\medskip
+\noindent\emph{Proof.}
+First, (6.3) and \(z\le4\) give \(8h\ge22\), so \(h\ge3>0\). Consider the quadratic form
+\begin{align*}
+M_2(d)
+  &=\sum_{a\in A}d(a)^2\\
+  &=d_1^2\sum_{a\in A}a_1^2
+    +2d_1d_2\sum_{a\in A}a_1a_2
+    +d_2^2\sum_{a\in A}a_2^2.
+\end{align*}
+For every direction,
+\(M_2(d)=\sum_sN_s s^2=p_2(d)+2\sum_{s\in\mathbb{F}}s^2=p_2(d)\),
+since the sum of the squares of the representatives \(0,\ldots,10\) is \(385=35\cdot11\equiv0\pmod{11}\).
+\begin{itemize}
+\item In each of the \(z\) external directions with extra count \(2\) at \(0\), we have \(u_s=1\) for \(s\ne0\) and \(u_0=3\). Hence \(p_2=\sum_s s^2=0\).
+\item In every heavy direction \(p_2=6w^2\ne0\) by Lemma~6.1. Since \(h>0\), \(M_2\) is not the zero quadratic form.
+\end{itemize}
+A nonzero binary quadratic form has at most two projective zeros, by the argument in Lemma~3.3(c). Thus \(z\le2\). Substitution into (6.3) gives \(8h\ge270-4-240=26\), so \(h\ge4\).
+\(\qquad\blacksquare\)
+
+\subsection{The identity \(C_7\equiv0\) and symmetry in every direction}
+
+\noindent\textbf{Lemma 6.5.}
+We have \(C_7\equiv0\); equivalently, \(\sigma_7(d)=0\) for every direction \(d\).
+
+\medskip
+\noindent\emph{Proof.}
+By Lemma~3.3(b), since \(7\le9\), \(C_7(d)\) is the coefficient of \(Z^{13-7}=Z^6\) in \(E_d\). For the four external directions and the \(h\ge4\) heavy directions, \(E_d\) is odd by Section~6.1 and Lemma~6.1. Its \(Z^6\) coefficient therefore vanishes on at least \(8>7\) projective directions. Lemma~3.3(c) gives \(C_7\equiv0\).
+\(\qquad\blacksquare\)
+
+\medskip
+\noindent\textbf{Lemma 6.6 (Directional symmetry).}
+For every direction \(d\) and every \(s\in\mathbb{F}\), \(N_s(d)=N_{-s}(d)\).
+
+\medskip
+\noindent\emph{Proof.}
+For external directions the assertion follows directly from Section~6.1. Suppose that \(d\) is internal. By (6.2) and Lemma~6.5,
+\(\sigma_1=\sigma_3=\sigma_5=\sigma_7=0\).
+Applying Newton's identities (Lemma~3.6(c)) successively to the odd power sums gives
+\begin{align*}
+p_1&=\sigma_1=0,\\
+p_3&=\sigma_1p_2-\sigma_2p_1+3\sigma_3=0,\\
+p_5&=\sigma_1p_4-\sigma_2p_3+\sigma_3p_2-\sigma_4p_1+5\sigma_5=0,\\
+p_7&=\sigma_1p_6-\sigma_2p_5+\sigma_3p_4-\sigma_4p_3
+      +\sigma_5p_2-\sigma_6p_1+7\sigma_7=0.
+\end{align*}
+Each term contains either an odd-indexed \(\sigma\) or an odd power sum already known to vanish.
+
+For \(s=1,\ldots,5\), let \(\Delta_s=u_s-u_{-s}\), an integer in \([-5,5]\). For odd \(j\ge1\), \(p_j=\sum_{s\in\mathbb{F}}u_s s^j=\sum_{s=1}^5\Delta_s s^j\). Thus, in \(\mathbb{F}\),
+\begin{align}
+\sum_{s=1}^5\Delta_s s^j=0\qquad(j=1,3,5,7). \tag{6.4}
+\end{align}
+The \(s\)-th column of the coefficient matrix
+\((s^j)_{j\in\{1,3,5,7\},\,s\in\{1,\ldots,5\}}\)
+is \(s(1,s^2,s^4,s^6)^{\mathsf T}\). The squares \(s^2\) for \(s=1,\ldots,5\) are \(1,4,9,5,3\), respectively, and are distinct. Any four columns therefore form a Vandermonde matrix up to nonzero column factors. The matrix has rank \(4\), and the solution space is one-dimensional.
+
+The vector \((1,2,3,4,5)\) is a solution. Indeed,
+\begin{align*}
+\sum_{s=1}^5s^{j+1}=\frac12\sum_{s\in\mathbb{F}^*}s^{j+1}=0,
+\end{align*}
+since \(j+1\in\{2,4,6,8\}\) is even, so \(s\) and \(-s\) contribute equally, and is not divisible by \(10\). For the last equality, if \(g\) generates \(\mathbb{F}^*\) and \(g^m\ne1\), then
+\(\sum_{k=0}^9 g^{mk}=(g^{10m}-1)/(g^m-1)=0\).
+Hence there exists \(\lambda\in\mathbb{F}\) such that
+\begin{align*}
+\Delta_s\equiv\lambda s\pmod{11}\qquad(s=1,\ldots,5).
+\end{align*}
+Suppose that \(\lambda\ne0\). An integer in \([-5,5]\) is uniquely determined by its residue modulo \(11\), so \(\Delta_s\) is the representative of \(\lambda s\) in that interval and is nonzero. If \(\lvert\Delta_s\rvert=\lvert\Delta_{s'}\rvert\) for \(s\ne s'\), then \(\lambda s=\pm\lambda s'\), so \(s\equiv\pm s'\pmod{11}\), which is impossible for distinct \(s,s'\in\{1,\ldots,5\}\). Therefore \(\lvert\Delta_1\rvert,\ldots,\lvert\Delta_5\rvert\) are a permutation of \(1,2,3,4,5\). This gives
+\begin{align*}
+15=\sum_{s=1}^5\lvert\Delta_s\rvert
+   \le\sum_{s\ne0}u_s\le13,
+\end{align*}
+a contradiction. Hence \(\lambda=0\). Since \(\Delta_s\equiv0\pmod{11}\) and \(\lvert\Delta_s\rvert\le5\), we have \(\Delta_s=0\). Thus \(u_s=u_{-s}\), and \(N_s=u_s+2=N_{-s}\).
+\(\qquad\blacksquare\)
+
+\subsection{Central symmetry}
+
+\noindent\textbf{Proposition 6.7.}
+We have \(A=-A\); that is, \(A\) is centrally symmetric about its centroid \(O\).
+
+\medskip
+\noindent\emph{Proof.}
+The reconstruction formula (3.5), as an identity of counts, gives
+\begin{align*}
+1_A(X)=\frac1{11}\left(\sum_d N_{d(X)}(d)-35\right).
+\end{align*}
+Since \(d(-X)=-d(X)\), Lemma~6.6 gives \(N_{d(-X)}(d)=N_{d(X)}(d)\) for every \(d\). Thus \(1_A(-X)=1_A(X)\).
+\(\qquad\blacksquare\)
+
+At this point Braun's result \cite{braun} would give a contradiction, since the induced projectivity $\mathrm{diag}(-1,-1,1)$ preserves the putative arc and is nontrivial. The following argument is independent of that result.
+
+\subsection{Conclusion of the case \(t=8\)}
+
+\noindent\textbf{Step 1 (\(O\in A\) and \(u_0\) is odd).}
+The only fixed point of \(X\mapsto-X\) in the affine plane is \(O\), since the characteristic is not \(2\). By Proposition~6.7, \(A\setminus\{O\}\) is partitioned into pairs \(\{X,-X\}\) and has even cardinality. Since \(\lvert A\rvert=35\) is odd, \(O\in A\).
+
+For an internal direction, Lemma~6.6 gives
+\(13=\sum_su_s=u_0+2\sum_{s=1}^5u_s\).
+Thus \(u_0\) is odd, so \(u_0\in\{1,3,5\}\). Write
+\begin{align*}
+c_s&=u_s=u_{-s}\qquad(s=1,\ldots,5),\\
+\sum_{s=1}^5c_s&=\frac{13-u_0}{2},\qquad
+K_d=u_0^2+2\sum_{s=1}^5c_s^2-15.
+\end{align*}
+Call the positive entries of \((c_1,\ldots,c_5)\), listed in decreasing order, the \emph{half-type} of the direction. The number of positive parts in the full type is \(1+2\#\{s:c_s>0\}\). Since this lies between five and seven, exactly two or three of the \(c_s\) are positive.
+
+\medskip
+\noindent\textbf{Step 2 (\(z=0\)).}
+In an internal direction the line through \(O\) has excess \(u_0\ge1\), so it is not a \(3\)-line. By Corollary~2.4(a), there are at least four \(3\)-lines through \(O\in B\). They can only be the lines through \(O\) in the four external directions, so all four must be \(3\)-lines. Thus \(N_0=3\) in every external direction. In particular, no external direction has extra count \(2\) at \(0\). By Section~6.1, the extra counts in every external direction are therefore at \(\pm a\), with \(a\ne0\); these contribute \(a^2+(-a)^2\) to \(p_2\) in addition to \(\sum_s s^2=0\). Hence
+\begin{align}
+z=0,\qquad p_2(d)=2a^2\quad(d\text{ external}),\qquad
+\sum_{d\text{ internal}}K_d=270. \tag{6.5}
+\end{align}
+
+\medskip
+\noindent\textbf{Step 3 (Distribution of \(u_0\)).}
+By (1.3) at \(O\), the excesses of the twelve lines through \(O\) sum to \(18\). The four external directions contribute zero, so \(\sum_{d\text{ internal}}u_0(d)=18\). Suppose that \(j\) internal directions have \(u_0=5\) and \(p\) have \(u_0=3\). The remaining \(8-j-p\) have \(u_0=1\). Thus \(5j+3p+(8-j-p)=18\), or
+\begin{align}
+2j+p=5. \tag{6.6}
+\end{align}
+Every heavy direction has \(u_0=1\) by Lemma~6.1, so \(h\le8-j-p\).
+
+\medskip
+\noindent\textbf{Step 4 (Energy bounds for each \(u_0\)).}
+The following table lists every arithmetically possible half-type: its sum is \((13-u_0)/2\), it has two or three positive parts, and each part is at most \(5\). The last column is \(K_d=u_0^2+2\sum_s c_s^2-15\).
+\begin{center}
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+\(u_0\) & \(\sum_s c_s\) & Half-type & \(\sum_s c_s^2\) & \(K_d\)\\
+\midrule
+5 & 4 & \((3,1)\) & 10 & 30\\
+5 & 4 & \((2,2)\) & 8 & 26\\
+5 & 4 & \((2,1,1)\) & 6 & 22\\
+\midrule
+3 & 5 & \((4,1)\) & 17 & 28\\
+3 & 5 & \((3,2)\) & 13 & 20\\
+3 & 5 & \((3,1,1)\) & 11 & 16\\
+3 & 5 & \((2,2,1)\) & 9 & 12\\
+\midrule
+1 & 6 & \((5,1)\) (heavy) & 26 & 38\\
+1 & 6 & \((4,2)\) & 20 & 26\\
+1 & 6 & \((3,3)\) & 18 & 22\\
+1 & 6 & \((4,1,1)\) & 18 & 22\\
+1 & 6 & \((3,2,1)\) & 14 & 14\\
+1 & 6 & \((2,2,2)\) & 12 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+Not every entry need be realizable; only the following bounds are needed.
+\begin{itemize}
+\item If \(u_0=5\), then \(K_d\le30\), and the parts at nonzero positions are at most \(3\).
+\item If \(u_0=3\), then \(K_d\le28\), and the parts at nonzero positions are at most \(4\). If three of the \(c_s\) are positive, then \(K_d\le16\).
+\item If \(u_0=1\) and the direction is nonheavy, then \(K_d\le26\).
+\item In a heavy direction, \(K_d=38\).
+\end{itemize}
+
+\noindent\textbf{Step 5 (\(h=5\), \(j=2\), and \(p=1\)).}
+The nonnegative integer solutions of (6.6) are \((j,p)=(0,5),(1,3),(2,1)\). Use \(4\le h\le8-j-p\) and the fact that the total internal energy is \(270\).
+\begin{itemize}
+\item If \((j,p)=(0,5)\), then \(h\le3\), which is impossible.
+\item If \((j,p)=(1,3)\), then \(h\le4\), so \(h=4\). The eight internal directions consist of four heavy directions, one direction with \(u_0=5\), and three with \(u_0=3\). Their total energy is at most \(4\cdot38+30+3\cdot28=266<270\), which is impossible.
+\item If \((j,p)=(2,1)\), then \(h\le5\). If \(h=4\), there are four heavy directions, two directions with \(u_0=5\), one with \(u_0=3\), and one nonheavy direction with \(u_0=1\). Their total energy is at most \(4\cdot38+2\cdot30+28+26=266<270\), again impossible. Hence \(h=5\).
+\end{itemize}
+The eight internal directions are therefore precisely
+\begin{align}
+\begin{aligned}
+&\text{five heavy directions with }u_0=1,\\
+&\text{two directions with }u_0=5,\\
+&\text{one direction }d^{(3)}\text{ with }u_0=3.
+\end{aligned} \tag{6.7}
+\end{align}
+Moreover, \(K_{d^{(3)}}\ge270-5\cdot38-2\cdot30=20>16\). By Step~4, exactly two of the \(c_s\) in direction \(d^{(3)}\) are positive.
+
+\medskip
+\noindent\textbf{Step 6 (The quadratic form \(Q\) is the square of a linear form).}
+Put \(Q=M_2/2\), with \(M_2\) as in Section~6.4. Then \(Q(d)=p_2(d)/2\) and \(Q(\lambda d)=\lambda^2Q(d)\). Thus the property that \(Q(d)\) is a nonzero square is independent of the representative of the projective direction.
+\begin{itemize}
+\item In each of the four external directions, \(Q(d)=a^2\) is a nonzero square by (6.5).
+\item In each of the five heavy directions, \(Q(d)=3w^2=(5w)^2\) is a nonzero square by Lemma~6.1, since \(5^2=25\equiv3\pmod{11}\).
+\end{itemize}
+Thus \(Q\) takes nonzero square values on at least nine of the twelve projective directions.
+
+\medskip
+\noindent\textbf{Lemma 6.8.}
+Let \(Q(d)=\alpha d_1^2+\beta d_1d_2+\gamma d_2^2\) be a binary quadratic form over \(\mathbb{F}_{11}\). If \(Q\) takes nonzero square values on at least seven projective directions, then \(Q=\ell^2\) for some nonzero linear form \(\ell\).
+
+\medskip
+\noindent\emph{Proof.}
+Write \(\Delta=\beta^2-4\alpha\gamma\) for the discriminant.
+
+\smallskip
+\noindent\emph{Case \(\Delta\ne0\).}
+We claim that for \(c\in\mathbb{F}^*\) the number \(N\) of solutions to \(Q(d)=c\) in \(\mathbb{F}^2\) is independent of \(c\) and belongs to \(\{10,12\}\).
+If \(\alpha=\gamma=0\), then \(Q=\beta d_1d_2\) with \(\beta\ne0\), so there are ten solutions. Otherwise, interchanging the variables if necessary, assume \(\alpha\ne0\). Completing the square gives
+\begin{align*}
+Q&=\alpha(x^2-\delta y^2),&
+x&=d_1+\frac{\beta}{2\alpha}d_2,&
+y&=d_2,&
+\delta&=\frac{\Delta}{4\alpha^2}\ne0.
+\end{align*}
+If \(\delta=\theta^2\) is a square, then \(x^2-\delta y^2=(x-\theta y)(x+\theta y)\). The two factors give an invertible change of variables to \(x',y'\), so the equation becomes \(x'y'=c/\alpha\) and again has ten solutions. If \(\delta\) is not a square, then \(x^2-\delta y^2\) is the norm of \(x+y\sqrt{\delta}\in\mathbb{F}_{121}\). The norm map \(\mathbb{F}_{121}^*\to\mathbb{F}^*\), \(\zeta\mapsto\zeta^{12}\), is a surjective homomorphism of cyclic groups. Each fiber has \(120/10=12\) elements, so there are twelve solutions. This proves the claim.
+
+It follows that \(5N\) vectors give nonzero square values and \(5N\) vectors give nonsquare values. Each projective direction contains ten nonzero vectors, whose \(Q\)-values all have the same square class whenever they are nonzero. Thus exactly \(5N/10=N/2\le6\) projective directions give nonzero square values, contrary to the hypothesis.
+
+\smallskip
+\noindent\emph{Case \(\Delta=0\).}
+The form \(Q\) is nonzero, since it takes a nonzero value. If \(\alpha\ne0\), then
+\(Q=\alpha\bigl(d_1+\frac{\beta}{2\alpha}d_2\bigr)^2\),
+because \(\Delta=0\) gives \(\beta^2/(4\alpha)=\gamma\). If \(\alpha=0\), then \(\beta=0\) and \(Q=\gamma d_2^2\). In either case \(Q=\kappa\ell_0^2\) with \(\kappa\ne0\) and \(\ell_0\) a nonzero linear form. Every nonzero value of \(Q\) is \(\kappa\) times a nonzero square. Since \(Q\) takes a nonzero square value, \(\kappa=\mu^2\) is itself a square, and \(Q=(\mu\ell_0)^2\).
+\(\qquad\blacksquare\)
+
+By Lemma~6.8, \(Q=\ell^2\), where \(\ell(d)=v_1d_1+v_2d_2\). Let \(V=(v_1,v_2)\), regarded as an affine point. Then \(V\ne O\) and
+\begin{align}
+Q(d)=d(V)^2\qquad\text{for all }d. \tag{6.8}
+\end{align}
+
+\medskip
+\noindent\textbf{Step 7 (Reconstruction at \(V\)).}
+There is exactly one projective direction \(d^*\) for which \(d^*(V)=0\). Since \(Q\ne0\) on the external and heavy directions, \(d^*\) is one of the three nonheavy internal directions in (6.7).
+
+Taking \(X=V\) in (3.5) gives \(\sum_d N_{d(V)}(d)=35+11\cdot1_A(V)\). Compute the left-hand side by direction.
+\begin{itemize}
+\item In each of the four external directions, \(d(V)^2=Q(d)=a^2\), so \(d(V)=\pm a\). These are precisely the positions of the extra counts, hence \(N_{d(V)}=4\). Their total contribution is \(16\).
+\item In each of the five heavy directions, \(d(V)^2=3w^2=(5w)^2\), so \(d(V)=\pm5w\). The positive parts are at \(0,\pm w,\pm3w\). Since \(5\not\equiv0,\pm1,\pm3\pmod{11}\), we have \(u_{d(V)}=0\) and \(N_{d(V)}=2\). Their total contribution is \(10\).
+\item In the three nonheavy internal directions, \(N_{d(V)}=u_{d(V)}+2\). Their total contribution is \(6+\sum u_{d(V)}\), where the sum is over those three directions.
+\end{itemize}
+Consequently,
+\begin{align}
+\sum_{\substack{d\text{ internal}\\d\text{ nonheavy}}}u_{d(V)}(d)
+=3+11\cdot1_A(V)\in\{3,14\}. \tag{6.9}
+\end{align}
+
+\medskip
+\noindent\textbf{Step 8 (Both cases give a contradiction).}
+
+\smallskip
+\noindent\emph{Case (i): \(d^*\) is a direction with \(u_0=5\).}
+Its term on the left of (6.9) is \(u_0(d^*)=5\). For the other direction \(d'\) with \(u_0=5\), we have \(d'(V)\ne0\), so its term is a value of \(u\) at a nonzero position and lies in \([0,3]\) by Step~4. The term for \(d^{(3)}\) is also a value at a nonzero position and lies in \([0,4]\). Thus the left-hand side of (6.9) lies in \([5,12]\), which contains neither \(3\) nor \(14\). This is a contradiction.
+
+\smallskip
+\noindent\emph{Case (ii): \(d^*=d^{(3)}\).}
+Then \(p_2(d^{(3)})=2Q(d^{(3)})=0\). In an internal direction, \(\sigma_1=\sigma_3=\sigma_4=0\) by (6.2). Newton's identities give
+\begin{align*}
+p_2&=\sigma_1p_1-2\sigma_2=-2\sigma_2,\\
+p_4&=\sigma_1p_3-\sigma_2p_2+\sigma_3p_1-4\sigma_4
+    =-\sigma_2p_2=\tfrac12p_2^2.
+\end{align*}
+Hence \(p_4(d^{(3)})=0\) as well. By Step~5, \(d^{(3)}\) has exactly two pairs of positive parts at nonzero positions: \(u_{\pm s_1}=m\) and \(u_{\pm s_2}=l\), where \(s_1\ne\pm s_2\), \(s_1,s_2\ne0\), \(m,l\ge1\), and \(m+l=5\). Put \(b=s_1^2\) and \(c=s_2^2\). Then \(b,c\ne0\) and \(b\ne c\). Since \(u_0\) contributes to neither \(p_2\) nor \(p_4\), we have
+\begin{align*}
+p_2=2(mb+lc)=0,\qquad p_4=2(mb^2+lc^2)=0.
+\end{align*}
+Multiplying the first equation by \(c\), subtracting the second, and dividing by \(2\) gives \(mb(c-b)=0\). Thus \(m\equiv0\pmod{11}\), contrary to \(1\le m\le4\).
+
+This excludes \(t=8\).
+\(\qquad\blacksquare\)
+
+\section{Proof of the main theorem}
+
+Suppose that \(B\) is a \(43\)-point triple blocking set in \(\mathrm{PG}(2,11)\), and let \(t\) be the maximum number of points of \(B\) on a secant.
+\begin{enumerate}
+\item Lemma~1.3 gives \(t\ge7\), and Proposition~1.4 excludes \(t=7\). Both arguments use only counting.
+\item Corollary~2.4, obtained from Lemma~2.1 and Ball's lower bound \cite{ball}, gives \(t\le10\).
+\item Section~4 excludes \(t=10\), Section~5 excludes \(t=9\), and Section~6 excludes \(t=8\).
+\end{enumerate}
+No case remains. Therefore \(B\) does not exist.
+\(\qquad\blacksquare\)
+
+\medskip
+\noindent\textbf{Logical dependencies.}
+Ball's lower bound \cite{ball}, which rules out a \(42\)-point triple blocking set, gives Lemma~2.2. The triple covering and the ideal argument give Lemma~2.1. Together, Lemmas~2.1 and~2.2 give Lemma~2.3, from which Corollary~2.4 and then Lemma~3.1 follow. Lemma~2.1 also gives the lacunarity condition in Lemma~3.2. Counting gives (1.3), the energy identity in Lemma~3.4, and the reconstruction formula in Lemma~3.5.
+
+Lemmas~3.1--3.6 supply the tools for Section~4 (\(t=10\)), Section~5 (\(t=9\)), and Section~6 (\(t=8\)). Section~5 also uses Corollary~2.4(a), and Section~6 also uses Corollary~2.4(a) and (1.3). There is no circular dependence. The geometric inputs to the three case exclusions come from Sections~1--3. Lemma~6.2 also reuses the unconditional evaluation table for the cubic~(5.3), not the conclusion of the $t=9$ case. Proposition~1.4 does not use Section~2.
+
+\section{Notes}
+
+\noindent\textbf{8.1 (Alternative conclusion using Braun's result).}
+After Proposition~6.7, the projectivity represented by
+$\mathrm{diag}(-1,-1,1)$ preserves $A$ and fixes $L$ pointwise.
+It therefore preserves $B$ and its complementary $(90,9)$-arc.
+The matrix is not scalar, so this contradicts Braun's
+Theorem~3.5 \cite{braun}. Braun's Definition~3.1 uses the
+semilinear projective group; over the prime field $\mathbb F_{11}$
+this is the projective linear group. This alternative replaces
+Section~6.7 by an appeal to a computational result.
+
+\medskip
+\noindent\textbf{8.2 (Exact local types from enumeration; not used in the proof).}
+For each $t$, enumerate the vectors $(u_s)_{s\in\mathbb F}$ of
+nonnegative integers with $\sum_su_s=11+r$ and $u_s\le t-3$,
+retaining those for which $\prod_s(Z-s)^{u_s}$ has zero
+coefficients at $Z^{10},Z^9,Z^8$. Two independent implementations
+(\texttt{compute\_local\_enum.py} and check~6 of
+\texttt{writeup\_checks.py}) gave the same types. In the middle
+column the number following each type is its energy.
+\begin{center}
+\small
+\begin{tabular}{@{}c p{0.56\linewidth} p{0.25\linewidth}@{}}
+\toprule
+$t$ & Types with five to seven positive parts (energy) & Additional types\\
+\midrule
+10 &
+$(6,1^5)$: 30; $(5,2,2,1,1)$: 24; $(3,3,2,2,1)$: 16;
+$(3,3,1^5)$: 12; $(2^5,1)$: 10; $(3,2,2,1^4)$: 10
+& $(1^{11})$\\
+9 &
+$(6,2,1^4)$: 31; $(6,1^6)$: 29; $(4,3,2,2,1)$: 21;
+$(3,2^4,1)$: 13; $(2^6)$: 11; $(2^5,1,1)$: 9
+& $(2,1^{10})$\\
+8 &
+$(5,5,1,1,1)$: 38; $(4,4,3,1,1)$: 28; $(5,2^4)$: 26;
+$(5,3,1^5)$: 24; $(4,3,2,2,1,1)$: 20; $(3,3,3,1^4)$: 16;
+$(3,3,2,2,1,1,1)$: 14; $(3,2^4,1,1)$: 12
+& $(3,1^{10})$, $(2,2,1^9)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two successive nonheavy energy bounds $24,14$ for $t=10$
+compare with exact maxima $24,10$ under the corresponding
+conditions. For $t=9$ the bound $27$ compares with $21$;
+for $t=8$ the bound $30$ compares with $28$. In the symmetric
+nonheavy cases $u_0=1,3,5$, respectively, the bounds $26,28,30$
+compare with $14,28,26$.
+
+With the fixed total and the geometric cap imposed, even without
+a restriction on the number of positive parts the enumeration gives
+only counts in $\{5,6,7,11\}$. Lacunarity alone does not suffice:
+$Z^{11+r}$ has only one distinct root. The eleven-part types are
+excluded by $v(P)\le8$.
+
+For $t=10$, after $C_4\equiv0$ is established, the proof gives
+exactly six positive parts. The table then leaves only $(2^5,1)$
+among nonheavy types. The energy equation becomes
+$30h+10(10-h)=264$, or $20h=164$, which has no integer solution.
+Section~4 instead gives a proof using $C_5$ without enumeration.
+
+\medskip
+\noindent\textbf{8.3 (Uses of the two bounds on $v(P)$).}
+The upper bound $v(P)\le8$ gives at most seven positive parts.
+It excludes $E_d=Z^{11}-Z$ in Step~5 of Section~4 and limits
+the half-type to at most three positive entries in Step~1 of
+Section~6.7. The latter restriction affects the scope of the
+half-type table; allowing more pairs there would only lower the
+relevant energy upper bounds. The lower bound $v(P)\ge6$ supplies
+at least five positive parts in the root counts and partition
+arguments. The consequence that each point of $B$ lies on at
+least four $3$-lines is essential in Step~7 of Section~5 and
+Step~2 of Section~6.7.
+
+\section*{Acknowledgements and research process}
+The arguments in Sections~4--6 are paper-and-pencil proofs.
+Supplementary machine checks included part~(A) of
+\texttt{lemma2\_ideal\_checks.py} for the degree comparison in
+Remark~2.5, \texttt{sec5\_verify.py} for the seven steps of
+Section~5, and \texttt{sec6\_verify.py} and
+\texttt{writeup\_checks.py} for local-type checks in Section~6.
+None of these checks is a premise of the main theorem.
+
+Shuo Zhang coordinated this AI-assisted project and releases the manuscript for independent review. GPT proposed the nonexistence argument. Claude organized adversarial checks, expanded the proof and supplied additional arguments and computations. GPT reviewed the proof and assisted with its English exposition.
+
+\paragraph{Historical note.} Ibrahim and Kasm \cite{ik} state in Theorem~2.3.3 that $4q$ is optimal for $q\geq5$. Their comparison of a construction in order 17 with Ball's lower bound does not exclude a smaller set. We found no argument there excluding size 43 in order eleven.
+
+\begin{thebibliography}{HM}
+\bibitem[B]{ball} S. Ball, On the size of a triple blocking set in $\mathrm{PG}(2,q)$, \emph{European Journal of Combinatorics} \textbf{17} (1996), 427--435. \href{https://doi.org/10.1006/eujc.1996.0036}{doi:10.1006/eujc.1996.0036}. The numbering Theorem 4.1(2) refers to the \href{https://web.mat.upc.edu/simeon.michael.ball/triple.pdf}{author's manuscript}.
+\bibitem[Ba]{balltable} S. Ball, Multiple blocking sets and arcs in finite planes, \emph{Journal of the London Mathematical Society} \textbf{54} (1996), 581--593. \href{https://doi.org/10.1112/jlms/54.3.581}{doi:10.1112/jlms/54.3.581}. See Theorem 1.4(2) and Table 3 in the \href{https://web.mat.upc.edu/simeon.michael.ball/blocking.pdf}{author's manuscript}.
+\bibitem[Br]{braun} M. Braun, On the automorphism group of putative $(n,r)$-arcs in $\mathrm{PG}(2,11)$ and $\mathrm{PG}(2,13)$, \emph{Journal of Combinatorial Mathematics and Combinatorial Computing} \textbf{124} (2025), Table 1 and Theorem 3.5. \href{https://doi.org/10.61091/jcmcc124-50}{doi:10.61091/jcmcc124-50}.
+\bibitem[HM]{hill} R. Hill and J. R. M. Mason, On $(k,n)$-arcs and the falsity of the Lunelli--Sce conjecture, in \emph{Finite Geometries and Designs}, London Mathematical Society Lecture Note Series \textbf{49} (1981), 153--168. \href{https://doi.org/10.1017/CBO9781107325579.019}{doi:10.1017/CBO9781107325579.019}.
+\bibitem[IK]{ik} S. H. Ibrahim and N. Y. Kasm, The Optimal Size of $\{b,t\}$-Blocking Set When $t=3,4$ by Intersection the Tangent in $\mathrm{PG}(2,q)$, \emph{Modern Applied Science} \textbf{13}, no.~7 (2019), 15--24. \href{https://doi.org/10.5539/mas.v13n7p15}{doi:10.5539/mas.v13n7p15}.
+\end{thebibliography}
+\end{document}
