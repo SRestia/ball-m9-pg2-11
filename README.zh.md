@@ -1,6 +1,8 @@
 # 十一阶射影平面上的最大 9-弧
 
-[英文工作论文](paper/ball-m9.pdf) · [LaTeX 源码](paper/ball-m9.tex) · [完整中文证明](docs/proof.zh.md) · [复算说明](BUILD.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24887311.svg)](https://doi.org/10.5281/zenodo.24887311)
+
+[英文工作论文](paper/ball-m9.pdf) · [LaTeX 源码](paper/ball-m9.tex) · 预印本：[doi:10.5281/zenodo.24887311](https://doi.org/10.5281/zenodo.24887311) · [完整中文证明](docs/proof.zh.md) · [复算说明](BUILD.md)
 
 在十一元域的射影平面中选点，每条直线上最多允许九个入选点。89 点的例子早已存在，Ball 的界表将最大值列为 89 至 90。本文排除 90 点，确定 $m_9(2,11)=89$。[Ball 的弧界表](https://web.mat.upc.edu/simeon.michael.ball/codebounds.html)
 

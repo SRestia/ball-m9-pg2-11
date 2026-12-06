@@ -1,6 +1,8 @@
 # The largest 9-arc in the projective plane of order eleven
 
-[Working paper (PDF)](paper/ball-m9.pdf) · [LaTeX source](paper/ball-m9.tex) · [中文说明](README.zh.md) · [中文证明](docs/proof.zh.md) · [Reproduce the checks](BUILD.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24887311.svg)](https://doi.org/10.5281/zenodo.24887311)
+
+[Working paper (PDF)](paper/ball-m9.pdf) · [LaTeX source](paper/ball-m9.tex) · Preprint: [doi:10.5281/zenodo.24887311](https://doi.org/10.5281/zenodo.24887311) · [中文说明](README.zh.md) · [中文证明](docs/proof.zh.md) · [Reproduce the checks](BUILD.md)
 
 How many points can one select in the projective plane over the field of eleven elements if at most nine selected points may lie on a line? An example with 89 points was known. Ball's table left room for 90. This working paper proves that **the maximum is 89**, or $m_9(2,11)=89$. [Ball's table](https://web.mat.upc.edu/simeon.michael.ball/codebounds.html) · [Braun, Table 1 and Theorem 3.5](https://doi.org/10.61091/jcmcc124-50)
 
