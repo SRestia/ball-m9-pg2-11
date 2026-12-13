@@ -11,3 +11,18 @@ The plane has 133 points, with 12 on each line. The complement of a hypothetical
 The argument uses Ball's published lower bound of 43. The English paper and the Chinese proof give a direct final contradiction. Supplementary Python scripts check the construction and finite arithmetic, including the direction types used in the last three cases. [Sources and prior work](verification/literature.md) · [Verification scope](BUILD.md)
 
 Shuo Zhang coordinated this AI-assisted research and releases the manuscript for independent review. GPT proposed the nonexistence argument. Claude developed the detailed Chinese exposition, organized adversarial checks and supplied additional proofs and computations. GPT reviewed the argument and prepared the English exposition. External peer review is pending.
+
+## Difficulty in our project
+
+In our project this problem is rated **76/120, layer 4-high**.
+
+**How we score.** The score estimates how hard it is to solve the complete problem independently, starting from the public literature. It is subjective, with an error of about ±10. One AI model proposes the score and a model from another vendor challenges and adjusts it. The scale runs from 1 to 120 in six layers of 20 points, each split into low, medium and high thirds, with Millennium Prize problems at 120. Effort grows roughly by an order of magnitude per layer. Solved famous problems are placed by their difficulty before they were solved. Calibration points: Elizalde's Conjecture 6.2 ≈ 52 and Chen–Lin's Problem 6.2 ≈ 58.
+
+| Layer | Score | Typical effort | Reference examples |
+| --- | --- | --- | --- |
+| 1 | 1–20 | Textbook exercises | — |
+| 2 | 21–40 | Hours to days for a strong competitor | Hard olympiad problems |
+| 3 (low / medium / high) | 41–47 / 48–53 / 54–60 | Weeks to months for a strong PhD student or an expert | Problems posed at the end of papers; problem-column and Kourovka-type problems |
+| 4 (low / medium / high) | 61–67 / 68–73 / 74–80 | Months to years for experts, or large computations | R(4,5) = 25; nonexistence of a projective plane of order 10 |
+| 5 (low / medium / high) | 81–87 / 88–93 / 94–100 | Open for decades; breakthroughs by top teams | Sensitivity conjecture; four colour theorem; bounded prime gaps |
+| 6 (low / medium / high) | 101–107 / 108–113 / 114–120 | Central problems open for 50–100+ years up to Millennium level | Mordell conjecture; Fermat's Last Theorem; Poincaré conjecture |
